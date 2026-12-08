@@ -1,11 +1,15 @@
 ---
 name: unslop
-description: Cut AI tells from any writing.
+description: Write simply and cut AI tells. Use before you write or revise text that a person will read, such as a reply, a document, or the text in an HTML page, a deck, or a mockup.
 ---
 
 # Unslop
 
-Edit text to remove AI patterns. Scan for the patterns below, then rewrite. Preserve meaning and match the intended tone.
+Write so that the reader takes in the idea and does not notice the words. Use ordinary words and simple sentences. This is the standard of Paul Graham's essay "Write Simply".
+
+Write the draft, then edit it, and edit mostly by cutting. Reread the text as its reader, who may not be a native English speaker. Scan for the patterns below, then rewrite. Preserve meaning and match the intended tone.
+
+In an HTML page, a deck, or a mockup, the text is every word the reader sees: headings, labels, captions, and table cells as well as paragraphs.
 
 In replies to the user, the user's **Communication** rules win where they conflict with a rule here, such as rules 28 and 33 on dense sentences.
 
@@ -39,3 +43,6 @@ Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
 31. Use the plain word: "use", not "utilize" or "leverage".
 32. No metaphor, aphorism, personified code, or figurative verb where a literal phrase exists.
 33. Write whole sentences with their articles and verbs. Spell out arrows and abbreviations.
+34. Say the point in plain words. If nothing is left, the sentence had nothing to say. Cut it, or work out the idea first.
+35. Treat a complicated sentence or an unusual word as a defect, unless you chose it for an effect that you can name.
+36. Write for a reader in another country or another decade. Leave out idiom, slang, and any reference that depends on today's culture.

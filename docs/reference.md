@@ -42,7 +42,7 @@ Find each skill's instructions in the [skills tree](../plugins/pstack/skills/).
 | `/ketchup-video` | get the `/ketchup` catch-up as a short silent video of slides, with the calls waiting on you as text under it |
 | `/setup-mstack` | configure pstack per-role model choices |
 | `/melbs-help` | answer a question about pstack with the prompt to send and the file the answer came from |
-| `/unslop` | clean up writing by removing AI tells |
+| `/unslop` | write simply and remove AI tells |
 | `/no-comments` | strip comments before review, fix the accepted findings, encode claimed constraints |
 | `/create-verification-skill` | generate a project-local verification skill and feature map |
 | `/maintain-verification-skill` | re-sync a drifted verification skill and its feature map |

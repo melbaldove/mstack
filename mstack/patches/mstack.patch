@@ -24,7 +24,7 @@ index ef0c48d..2603288 100644
  [![Mentioned in Awesome Claude Code](https://awesome.re/mentioned-badge.svg)](https://github.com/hesreallyhim/awesome-claude-code)
  
 diff --git a/docs/reference.md b/docs/reference.md
-index 4a342aa..b8f2846 100644
+index 4a342aa..4ed9d1b 100644
 --- a/docs/reference.md
 +++ b/docs/reference.md
 @@ -4,13 +4,17 @@ Start with the [README](../README.md) for installation and your first task.
@@ -54,6 +54,15 @@ index 4a342aa..b8f2846 100644
  | `/tdd` | fix a bug by writing the failing test first, then the fix |
  | `/benchmark-checklist` | vet a measured speedup or regression (limiter, tuning, errors, repeat runs, end-to-end relevance) before you report or act on it |
  | `/typescript-best-practices` | ground type-system discipline in TypeScript syntax |
+@@ -37,7 +42,7 @@ Find each skill's instructions in the [skills tree](../plugins/pstack/skills/).
+ | `/ketchup-video` | get the `/ketchup` catch-up as a short silent video of slides, with the calls waiting on you as text under it |
+ | `/setup-mstack` | configure pstack per-role model choices |
+ | `/melbs-help` | answer a question about pstack with the prompt to send and the file the answer came from |
+-| `/unslop` | clean up writing by removing AI tells |
++| `/unslop` | write simply and remove AI tells |
+ | `/no-comments` | strip comments before review, fix the accepted findings, encode claimed constraints |
+ | `/create-verification-skill` | generate a project-local verification skill and feature map |
+ | `/maintain-verification-skill` | re-sync a drifted verification skill and its feature map |
 diff --git a/plugins/pstack/.codex-plugin/prompts/breadboard.md b/plugins/pstack/.codex-plugin/prompts/breadboard.md
 new file mode 100644
 index 0000000..563ba68
@@ -357,6 +366,19 @@ index f5343c0..ab36fb2 100644
  
  ## Guardrails
  
+diff --git a/plugins/pstack/skills/melbs-help/SKILL.md b/plugins/pstack/skills/melbs-help/SKILL.md
+index bc0641f..ad7dd82 100644
+--- a/plugins/pstack/skills/melbs-help/SKILL.md
++++ b/plugins/pstack/skills/melbs-help/SKILL.md
+@@ -72,7 +72,7 @@ The default answer is `/melbs-mode`, which runs most of the others when its step
+ | Fix a bug test-first when a cheap local test exists | [`/tdd`](../tdd/SKILL.md) |
+ | Apply TypeScript rules to `.ts` or `.tsx` work | [`/typescript-best-practices`](../typescript-best-practices/SKILL.md) |
+ | Strip comments before review, using a reviewer that didn't write them | [`/no-comments`](../no-comments/SKILL.md) |
+-| Clean AI tells out of prose | [`/unslop`](../unslop/SKILL.md) |
++| Write simply and clean AI tells out of prose | [`/unslop`](../unslop/SKILL.md) |
+ | Write docs, an RFC, a README, a PR description, or a commit message to a standard | [`/technical-writing`](../technical-writing/SKILL.md) |
+ | Hear the last reply again in plain words | [`/bro`](../bro/SKILL.md) |
+ | Give agents a scripted way to drive the app and prove behavior | [`/create-verification-skill`](../create-verification-skill/SKILL.md) |
 diff --git a/plugins/pstack/skills/melbs-help/references/prompting.md b/plugins/pstack/skills/melbs-help/references/prompting.md
 index 6b72b2e..2d03a05 100644
 --- a/plugins/pstack/skills/melbs-help/references/prompting.md
@@ -368,7 +390,7 @@ index 6b72b2e..2d03a05 100644
 -- A principle name works because the agent already read the rule. Its reply names the decision the rule changed.
 +- A principle name works because the agent already read the rule.
 diff --git a/plugins/pstack/skills/melbs-mode/SKILL.md b/plugins/pstack/skills/melbs-mode/SKILL.md
-index a29a1b5..6af7baa 100644
+index a29a1b5..b6c97a6 100644
 --- a/plugins/pstack/skills/melbs-mode/SKILL.md
 +++ b/plugins/pstack/skills/melbs-mode/SKILL.md
 @@ -1,6 +1,6 @@
@@ -379,7 +401,7 @@ index a29a1b5..6af7baa 100644
  ---
  
  # Melbs mode
-@@ -15,13 +15,15 @@ Use the session's task-tracking tools for the todolist. On Claude Code these are
+@@ -15,15 +15,17 @@ Use the session's task-tracking tools for the todolist. On Claude Code these are
  
  ## Non-negotiables
  
@@ -394,8 +416,11 @@ index a29a1b5..6af7baa 100644
 +- About to end a reply with an offer ("want me to run it?") or a clarifying question → apply the same test. Run a reversible step now and report the result, because an offer the user does not answer never runs. Ask only when nothing in the session settles the answer. Otherwise act on the most plausible reading and say which reading you took.
 +- Watching a conversation for the user (a monitor, a scheduled check, a wake-up) → each run reports what still waits on the user, such as a message to them that has no answer, and not only what is new. "Nothing new" is a wrong report while such a message is open. When the user asks what a monitor did, read its run history before you answer.
  - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**. For Bug fix only, check the [focused-fix exception](playbooks/bug-fix.md#focused-fix-exception) before **architect**.
- - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**, on top of **unslop**.
+-- Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**, on top of **unslop**.
++- Prose, including your reply and the text in an HTML page, a deck, or a mockup → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**, on top of **unslop**.
  - Before commit → `/deslop`. Before review → **no-comments**.
+ - Shipping UI / IDE / CLI → the driver skill. `run` ships with Claude Code and the model can invoke it for CLIs, TUIs, servers, and browser or Electron apps. The bundled `verify` runs only when the user types `/verify`, so for UIs use the project `verify` skill at `.claude/skills/verify/` (generate it with `/create-verification-skill`) and fall back to `run` when the repo has none.
+ - A number you measured → **benchmark-checklist**.
 @@ -42,7 +44,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
  - **Laziness Protocol.** Refactoring, sizing a diff, or tempted to add abstractions, layers, or signal threading. Bias to deletion and the smallest change that solves the problem.
  - **Foundational Thinking.** Before writing logic: core types and data structures, scaffold-vs-feature sequencing, what concurrent actors share.
@@ -1194,15 +1219,33 @@ index 979220f..b1c859f 100644
     - `subagent_type: "mstack:thermo-nuclear-review-subagent"` for bugs, breakages, security, devex regressions, feature-flag leaks, and other branch-audit risks.
     - `subagent_type: "mstack:thermo-nuclear-code-quality-review-subagent"` for maintainability, structure, file-size growth, spaghetti, abstractions, and codebase-health risks.
 diff --git a/plugins/pstack/skills/unslop/SKILL.md b/plugins/pstack/skills/unslop/SKILL.md
-index 8758ce0..0d6bf45 100644
+index 8758ce0..8eddfcf 100644
 --- a/plugins/pstack/skills/unslop/SKILL.md
 +++ b/plugins/pstack/skills/unslop/SKILL.md
-@@ -7,6 +7,8 @@ description: Cut AI tells from any writing.
+@@ -1,11 +1,17 @@
+ ---
+ name: unslop
+-description: Cut AI tells from any writing.
++description: Write simply and cut AI tells. Use before you write or revise text that a person will read, such as a reply, a document, or the text in an HTML page, a deck, or a mockup.
+ ---
  
- Edit text to remove AI patterns. Scan for the patterns below, then rewrite. Preserve meaning and match the intended tone.
+ # Unslop
  
-+In replies to the user, the user's **Communication** rules win where they conflict with a rule here, such as rules 28 and 33 on dense sentences.
+-Edit text to remove AI patterns. Scan for the patterns below, then rewrite. Preserve meaning and match the intended tone.
++Write so that the reader takes in the idea and does not notice the words. Use ordinary words and simple sentences. This is the standard of Paul Graham's essay "Write Simply".
 +
++Write the draft, then edit it, and edit mostly by cutting. Reread the text as its reader, who may not be a native English speaker. Scan for the patterns below, then rewrite. Preserve meaning and match the intended tone.
++
++In an HTML page, a deck, or a mockup, the text is every word the reader sees: headings, labels, captions, and table cells as well as paragraphs.
++
++In replies to the user, the user's **Communication** rules win where they conflict with a rule here, such as rules 28 and 33 on dense sentences.
+ 
  Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
  
- 3. No trailing "-ing" phrases that add no fact ("highlighting...", "ensuring...").
+@@ -37,3 +43,6 @@ Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
+ 31. Use the plain word: "use", not "utilize" or "leverage".
+ 32. No metaphor, aphorism, personified code, or figurative verb where a literal phrase exists.
+ 33. Write whole sentences with their articles and verbs. Spell out arrows and abbreviations.
++34. Say the point in plain words. If nothing is left, the sentence had nothing to say. Cut it, or work out the idea first.
++35. Treat a complicated sentence or an unusual word as a defect, unless you chose it for an effect that you can name.
++36. Write for a reader in another country or another decade. Leave out idiom, slang, and any reference that depends on today's culture.
