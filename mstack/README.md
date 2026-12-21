@@ -6,6 +6,7 @@ mstack is Melbourne Baldove's build of [pstack-claude](https://github.com/michae
 2. `patches/mstack.patch` carries every content change:
    - Replies follow the user's Communication rules, and code follows the user's Code rules, including no code comments.
    - The `unslop` skill opens with the standard of Paul Graham's essay "Write Simply" and adds rules 34 to 36 from it. Its description says when to load it, and it counts the text in an HTML page, a deck, or a mockup as writing.
+   - `writing-for-understanding` tests a document with a fresh Gemini 4 Neon reader. Add `writing-for-judgment` for decisions, `writing-for-aesthetics` for visual design and `writing-for-manta` for editable HTML and a PDF sized for the Supernote Manta.
    - The `shape`, `breadboard`, and `build` skills add a Shape Up workflow: shape a raw idea into a pitch with a fixed appetite, then build it within that time. A pitch also states what done means and what must never happen.
    - The `skeleton` skill lays out a design, or an existing part of a system, as one page: the intent, then each concept's types, state machine, invariants, and constraints, then the boundaries, so the user can decide a design without reading the code. `architect` shows its synthesized design as that page and stops at each decision the intent leaves open.
    - `principle-earn-each-test` lets an agent commit a test only when it protects a behavior nothing else protects and the agent saw it fail, and `test-audit` prunes an existing suite to that bar.
