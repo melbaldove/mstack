@@ -1,0 +1,2155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Manta review</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #191919;
+        --quiet: #535353;
+        --rule: #aaa;
+        --paper: #fff;
+        --ui: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+        --book: 'Charter', 'Bitstream Charter', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        font: 16px var(--ui);
+      }
+      button {
+        color: inherit;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        font: inherit;
+        display: inline-flex;
+        gap: 9px;
+        align-items: center;
+        justify-content: center;
+        touch-action: manipulation;
+        padding: 0 12px;
+        border-radius: 7px;
+      }
+      button:disabled {
+        opacity: 0.31;
+        cursor: default;
+      }
+      button:hover:not(:disabled) {
+        background: #e4e4e4;
+      }
+      button:focus-visible {
+        outline: 3px double currentColor;
+        outline-offset: 2px;
+      }
+      button.selected,
+      button.solid,
+      button.solid:hover {
+        background: var(--ink);
+        color: #fff;
+      }
+      button.selected:hover {
+        background: #333;
+      }
+      svg {
+        display: block;
+        flex: none;
+      }
+      #screen {
+        position: relative;
+        width: 768px;
+        height: 1024px;
+        overflow: hidden;
+        background: var(--paper);
+        box-shadow:
+          0 0 0 1px #888,
+          inset 1px 2px 3px #0001;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .toolbar,
+      footer,
+      .actions,
+      .bar,
+      .row {
+        display: flex;
+        align-items: center;
+      }
+      .push {
+        margin-left: auto;
+      }
+      #review {
+        border: 1.5px solid #262626;
+        padding: 0 17px;
+        gap: 12px;
+      }
+      #activity.new {
+        font-weight: 650;
+      }
+      p,
+      h2 {
+        margin: 0;
+      }
+      .smallcap {
+        font: 600 16px var(--ui);
+      }
+      #ink,
+      #pins {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      #ink,
+      #reply {
+        touch-action: none;
+        cursor: crosshair;
+      }
+      #pins {
+        pointer-events: none;
+      }
+      #pins button {
+        position: absolute;
+        pointer-events: auto;
+      }
+      #doc.read article {
+        user-select: text;
+        -webkit-user-select: text;
+      }
+      #doc.read #ink {
+        pointer-events: none;
+      }
+      #doc.erase #ink {
+        cursor: cell;
+      }
+      #doc.typing #ink {
+        cursor: text;
+      }
+      .writing {
+        position: absolute;
+        z-index: 4;
+      }
+      .hand {
+        display: block;
+        margin: 0;
+        background: #fffffff5;
+        color: #080808;
+        caret-color: #000;
+        border: 1px dashed #444;
+        border-radius: 5px;
+        outline: none;
+        resize: none;
+        width: 100%;
+        padding: 3px 7px;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+        user-select: text;
+        -webkit-user-select: text;
+      }
+      .replyPad {
+        position: relative;
+      }
+      .replyHead {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 12px 0;
+      }
+      .replyHead button {
+        font: 18px var(--ui);
+        padding: 6px 12px;
+        border: 1px solid #aaa;
+      }
+      #panel .replyHead p {
+        margin: 0;
+      }
+      #caption a {
+        color: inherit;
+      }
+      .pin {
+        width: 46px;
+        height: 46px;
+        padding: 0;
+        border: 1.6px solid #111;
+        background: #fff;
+        border-radius: 50%;
+        box-shadow: 0 2px 0 #0001;
+      }
+      .pin.fresh {
+        background: #161616;
+        color: white;
+      }
+      .pin.fresh:hover {
+        background: #333;
+      }
+      .change {
+        width: 44px;
+        padding: 0;
+        left: 18px;
+      }
+      .change:before {
+        content: '';
+        display: block;
+        height: 100%;
+        border-left: 3px solid #4c4c4c;
+      }
+      .change:hover:before {
+        border-left-width: 5px;
+      }
+      #veil {
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+        background: #0000000b;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #veil[hidden],
+      [hidden] {
+        display: none !important;
+      }
+      #panel {
+        width: 626px;
+        background: #fff;
+        border: 1.6px solid #191919;
+        box-shadow: 5px 6px 0 #0003;
+        border-radius: 12px;
+        padding: 25px 31px;
+        max-height: 936px;
+        overflow: auto;
+        overscroll-behavior: contain;
+        position: absolute;
+        font: 22px/1.36 var(--ui);
+      }
+      #panel.menu {
+        top: 70px;
+        right: 24px;
+        width: 506px;
+        padding: 18px 25px;
+      }
+      .bar {
+        gap: 12px;
+        margin-bottom: 10px;
+        justify-content: space-between;
+      }
+      .bar h2 {
+        font: 650 25px/1.2 var(--ui);
+        letter-spacing: -0.5px;
+      }
+      .bar .icon {
+        margin-right: -10px;
+      }
+      #panel p {
+        margin: 12px 0 18px;
+        user-select: text;
+        -webkit-user-select: text;
+      }
+      #panel .muted {
+        font: 18px/1.38 var(--ui);
+        color: var(--quiet);
+      }
+      .row {
+        border-top: 1px solid #b5b5b5;
+        border-radius: 0;
+        width: 100%;
+        text-align: left;
+        justify-content: flex-start;
+        gap: 18px;
+        min-height: 66px;
+        padding: 15px 5px;
+        font-size: 22px;
+      }
+      .row span {
+        flex: 1;
+      }
+      .row small {
+        display: block;
+        margin-top: 4px;
+        color: #505050;
+        font-size: 17px;
+        line-height: 1.35;
+      }
+      .row b {
+        font-weight: 580;
+      }
+      .actions {
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: 16px;
+      }
+      .actions button {
+        padding: 12px 17px;
+        min-height: 51px;
+        border: 1px solid #999;
+        font-size: 20px;
+      }
+      .actions .solid {
+        border-color: #171717;
+      }
+      #reply {
+        display: block;
+        width: 100%;
+        height: 148px;
+        border: 1px solid #888;
+        border-radius: 5px;
+        background: repeating-linear-gradient(transparent 0 47px, #ddd 47px 48px);
+      }
+      .sent {
+        width: 100%;
+        height: 116px;
+        object-fit: contain;
+        border-block: 1px solid #bbb;
+      }
+      #panel .excerpt {
+        font: 25px/1.37 var(--book);
+        margin: 8px 0 24px;
+      }
+      #message {
+        position: absolute;
+        z-index: 7;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 94px;
+        background: #161616;
+        color: white;
+        font: 19px/1.3 var(--ui);
+        padding: 14px 23px;
+        border-radius: 7px;
+        text-align: center;
+        pointer-events: none;
+        width: max-content;
+        max-width: 680px;
+      }
+      #caption {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        color: var(--foreground, #555);
+        font: 13px/1.3 var(--ui);
+        flex-wrap: wrap;
+        padding: 10px 0 6px;
+        text-align: center;
+      }
+      #caption button {
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        padding: 4px;
+      }
+      #caption button:hover {
+        color: #111;
+      }
+
+      #bar {
+        max-width: 700px;
+        margin: auto;
+        padding: 10px 8px 0;
+        font-size: 14px;
+      }
+      #brand,
+      .controls,
+      #modes {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      #brand {
+        padding-bottom: 8px;
+        border-bottom: 1px solid #ccc;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      #brand b {
+        font-weight: 650;
+        letter-spacing: -0.3px;
+        margin-right: auto;
+      }
+      #bar button,
+      #jump {
+        font: 500 14px var(--ui);
+        height: 34px;
+        padding: 0 9px;
+        border: 1px solid #bcbcb7;
+        border-radius: 7px;
+      }
+      #bar button.selected {
+        border-color: var(--ink);
+      }
+      #bar button svg {
+        width: 19px;
+        height: 19px;
+      }
+      #pdfLink {
+        color: inherit;
+        font-size: 13px;
+        padding: 0 6px;
+      }
+      .toolbar,
+      footer {
+        gap: 6px;
+        margin-top: 8px;
+      }
+      .toolbar .split {
+        border-left: 1px solid #ccc;
+        height: 23px;
+        margin: 0 2px;
+      }
+      #jump {
+        flex: 1;
+        min-width: 0;
+        text-overflow: ellipsis;
+        background: white;
+        color: #222;
+      }
+      #bar.focus .toolbar {
+        display: none;
+      }
+      @media (max-width: 650px) {
+        #brand .controls {
+          order: 3;
+          width: 100%;
+        }
+      }
+      #viewport {
+        padding: 10px 0 12px;
+        overflow: auto;
+        max-width: 100%;
+        position: relative;
+      }
+      #shell {
+        position: relative;
+        overflow: hidden;
+        margin: 0 auto;
+        aspect-ratio: auto;
+        flex-shrink: 0;
+        border-radius: 3.4% / 2.5%;
+        box-shadow:
+          0 1px 3px #0002,
+          0 8px 14px -10px #0004;
+      }
+      #device {
+        position: absolute;
+        inset: 0 auto auto 0;
+        transform-origin: top left;
+        width: 862.677165px;
+        height: 1187.244094px;
+        display: grid;
+        place-items: center;
+        border-radius: 30px;
+        border: 1px solid #afafac;
+        background: linear-gradient(103deg, #e9e8e3, #f7f6f2 35%, #e6e6e1);
+        box-shadow: inset 0 0 0 2px #ffffff70;
+      }
+      #device:after,
+      #device:before {
+        content: '';
+        position: absolute;
+        top: 35%;
+        right: 19px;
+        width: 6px;
+        height: 29%;
+        border-radius: 6px;
+        background: repeating-linear-gradient(#0002 0 1px, #fff5 1px 3px);
+        box-shadow: inset 0 0 2px #0002;
+      }
+      #device:before {
+        left: 19px;
+        right: auto;
+      }
+      #screen {
+        background: #e7e7e1;
+        box-shadow: 0 0 0 1px #888;
+      }
+      #pdfPage {
+        mix-blend-mode: multiply;
+      }
+      #doc {
+        position: absolute;
+        inset: 0;
+        width: 768px;
+        height: 1024px;
+      }
+      #paper {
+        padding: 0;
+        position: absolute;
+        inset: 0;
+      }
+      #pdfPage,
+      .printed {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 768px;
+        height: 1024px;
+      }
+      #paper .page {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+      }
+      #doc.read #paper .page {
+        opacity: 1;
+        mix-blend-mode: multiply;
+        background: transparent;
+      }
+      #doc.read .page * {
+        color: transparent;
+        border-color: transparent;
+      }
+      #doc.read .page ::selection {
+        background: #ccc;
+        color: transparent;
+      }
+      #doc.read .page img {
+        opacity: 0;
+      }
+      #caption {
+        font-size: 13px;
+        padding: 0 14px 8px;
+        gap: 14px;
+      }
+      #caption button {
+        text-decoration: underline;
+      }
+      #cal {
+        width: min(92%, 710px);
+        border: 1px solid #777;
+        border-radius: 14px;
+        background: white;
+        color: #151515;
+        padding: 24px;
+        box-shadow: 0 10px 40px #0002;
+      }
+      #cal::backdrop {
+        background: #0004;
+      }
+      #cal h2 {
+        font: 600 21px var(--ui);
+        margin-bottom: 10px;
+      }
+      #cal p {
+        font: 15px/1.45 var(--ui);
+        max-width: 60ch;
+      }
+      #ruler {
+        height: 32px;
+        position: relative;
+        border-inline: 1px solid #222;
+        background: linear-gradient(transparent 29px, #222 29px, #222 30px, transparent 30px);
+        margin: 24px auto 10px;
+      }
+      #ruler i {
+        position: absolute;
+        bottom: 2px;
+        height: 10px;
+        width: 1px;
+        background: #222;
+      }
+      #ruler i.long {
+        height: 18px;
+      }
+      #cal input {
+        width: 100%;
+        accent-color: #222;
+        margin: 14px 0;
+      }
+      #cal output {
+        display: block;
+        text-align: center;
+        font: 500 14px var(--ui);
+      }
+      #cal .actions button {
+        font-size: 15px;
+        min-height: 38px;
+      }
+      .pin.soon {
+        background: white;
+        padding: 0;
+        border: none;
+      }
+      .pin.soon svg {
+        width: 46px;
+        height: 46px;
+      }
+      .pin.soon:hover {
+        background: #eee;
+      }
+      #statusText {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      #statusText:before {
+        content: '';
+        border: 1px solid currentColor;
+        border-radius: 50%;
+        width: 6px;
+        height: 6px;
+      }
+      #statusText.on:before {
+        background: #222;
+      }
+      @media (max-width: 570px) {
+        #bar button,
+        #jump,
+        #pdfLink {
+          font-size: 12px;
+          padding: 0 5px;
+        }
+        #bar button svg {
+          width: 16px;
+          height: 16px;
+        }
+        .toolbar,
+        footer,
+        #modes,
+        .controls {
+          gap: 4px;
+        }
+        .toolbar {
+          flex-wrap: wrap;
+        }
+        #brand b {
+          font-size: 13px;
+        }
+        #caption {
+          flex-wrap: wrap;
+          gap: 4px;
+          font-size: 12px;
+        }
+        #brand {
+          justify-content: space-between;
+        }
+        #brand .controls {
+          order: 3;
+          width: 100%;
+        }
+        .controls {
+          flex-wrap: wrap;
+          justify-content: space-between;
+        }
+        .controls button,
+        #pdfLink {
+          white-space: nowrap;
+        }
+        #caption {
+          padding: 0 5px 12px;
+        }
+        #bar .toolbar button {
+          padding: 0 5px;
+        }
+        #bar .split {
+          display: none;
+        }
+        #bar button#activity {
+          font-size: 0;
+          gap: 0;
+        }
+        #activity.new {
+          background: #333;
+          color: white;
+        }
+      }
+      @media (max-width: 360px) {
+        #bar button,
+        #bar .toolbar button {
+          padding: 0 3px;
+          gap: 2px;
+        }
+        #bar .toolbar button svg {
+          width: 14px;
+          height: 14px;
+        }
+        #bar .toolbar {
+          gap: 3px;
+        }
+        #bar button[data-action='focus'] {
+          font-size: 0;
+        }
+        #bar button[data-action='focus']::after {
+          content: 'Hide';
+          font-size: 12px;
+        }
+        #bar.focus button[data-action='focus']::after {
+          content: 'Show';
+        }
+      }
+      @media print {
+        body {
+          background: #fff;
+          margin: 0;
+        }
+        #sim,
+        #review-layer,
+        dialog {
+          display: none !important;
+        }
+        #printing {
+          display: block !important;
+        }
+        .leaf {
+          position: relative;
+          width: 768px;
+          height: 1024px;
+          zoom: 0.8;
+          break-after: page;
+          overflow: hidden;
+        }
+        .leaf:last-child {
+          break-after: auto;
+        }
+        .leaf img {
+          position: absolute;
+          inset: 0;
+          width: 768px;
+          height: 1024px;
+        }
+        @page {
+          size: 6.4in 8.533333in;
+          margin: 0;
+        }
+      }
+      #paper .page {
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      #doc.read #paper .page {
+        pointer-events: auto;
+      }
+      #doc.read #paper a:hover {
+        outline: 1px solid #555;
+      }
+      #paper .word {
+        position: absolute;
+        display: block;
+        white-space: pre;
+        transform-origin: left top;
+        font-family: Charter, Georgia, serif;
+        line-height: 1;
+      }
+      #review-layer {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="sim">
+      <div id="bar">
+        <div id="brand">
+          <b>Supernote Manta</b>
+          <div class="controls">
+            <div id="modes" role="group" aria-label="Display scale">
+              <button data-action="fit">Fit</button><button data-action="actual">Actual size</button
+              ><button data-action="pixels" title="One device pixel per display pixel">1:1 pixels</button>
+            </div>
+            <button data-action="measure">Calibrate</button
+            ><button data-action="focus" title="Toggle tools (F)">Hide tools</button>
+          </div>
+          <a id="pdfLink" target="_blank" rel="noopener">PDF ↗</a>
+        </div>
+        <nav class="toolbar" aria-label="Review tools">
+          <button data-action="pen" title="Pen (P)"></button>
+          <button data-action="type" title="Type as handwriting (T)"></button>
+          <button data-action="eraser" title="Erase a stroke (E)"></button>
+          <button data-action="select" title="Select text (S)"></button>
+          <i class="split"></i>
+          <button data-action="undo" title="Undo"></button>
+          <button data-action="redo" title="Redo"></button>
+          <button id="activity" class="push" data-action="activity" title="Replies and revisions"></button>
+          <button id="review" data-action="review">Review</button>
+        </nav>
+        <footer>
+          <button data-action="prev" title="Previous page"></button>
+          <select id="jump" aria-label="Go to page"></select
+          ><button data-action="pages" id="pager" title="Pages and drafts"></button>
+          <button data-action="next" title="Next page"></button>
+        </footer>
+      </div>
+      <dialog id="cal">
+        <h2>Match the size of the Manta</h2>
+        <p>
+          Hold a ruler against the line. Adjust the slider until the line measures exactly 5 cm. Keep your
+          browser zoom and display settings the same after calibrating.
+        </p>
+        <div id="ruler"></div>
+        <output>50 mm</output>
+        <input
+          type="range"
+          min="100"
+          max="570"
+          step="0.25"
+          aria-label="Length of 50 millimetre ruler"
+          id="calLength"
+        />
+        <p>
+          The screen will measure 162.56 × 216.75 mm, based on 300 pixels per inch. If it’s taller than your
+          display, scroll to see the rest.
+        </p>
+        <div class="actions">
+          <button data-action="cancelCal">Cancel</button
+          ><button class="solid" data-action="useCal">Use actual size</button>
+        </div>
+      </dialog>
+      <div id="viewport">
+        <div id="shell">
+          <div id="device">
+            <div id="screen">
+              <div id="doc">
+                <article id="paper"></article>
+                <canvas id="ink" width="1920" height="2560" aria-label="Write directly on this page"></canvas>
+                <div id="pins"></div>
+              </div>
+              <div id="veil" hidden>
+                <section id="panel" role="dialog" aria-modal="true" tabindex="-1"></section>
+              </div>
+              <div id="message" role="status" hidden></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="caption">
+        <span id="statusText">Connecting to T3…</span><button data-action="guide">How it works</button>
+      </div>
+    </main>
+    <div id="printing" hidden></div>
+    <script>
+      const config = __REVIEW_CONFIG__
+      const $ = (s) => document.querySelector(s)
+      const icons = {
+        pen: 'M3 21l5-1 13-13a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L4 16z M14 6l4 4M4 16l4 4',
+        eraser: 'M3 13 13 3a2 2 0 0 1 3 0l5 5a2 2 0 0 1 0 3L11 21H8l-5-5a2 2 0 0 1 0-3ZM7 9l10 10M11 21h10',
+        select: 'M8 3h1q3 0 3 3v12q0 3-3 3H8M16 3h-1q-3 0-3 3M16 21h-1q-3 0-3-3M9 12h6',
+        type: 'M5 6V4h14v2M12 4v16M9 20h6',
+        undo: 'M8 5 2 11l6 6M3 11h11q7 0 7 8',
+        redo: 'M16 5l6 6-6 6M21 11H10q-7 0-7 8',
+        prev: 'M15 5l-7 7 7 7',
+        next: 'M9 5l7 7-7 7',
+        down: 'M6 9l6 6 6-6',
+        close: 'M5 5l14 14M19 5 5 19',
+        activity: 'M5 4h14q2 0 2 2v10q0 2-2 2h-8l-6 4v-4q-2 0-2-2V6q0-2 2-2ZM7 9h10M7 13h6',
+        revise: 'M20 11A8 8 0 1 0 18 18M20 4v7h-7',
+        approve: 'M4 12l5 5L20 6',
+        pages: 'M5 3h14v18H5zM9 8h6M9 12h6M9 16h4',
+        print: 'M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z',
+        warning: 'M12 4 2 21h20zM12 10v4M12 17v.5',
+        more: 'M5 12h.1M12 12h.1M19 12h.1',
+        guide: 'M9 8a3 3 0 1 1 4 3c-1 1-1 2-1 3M12 18h.1M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',
+      }
+      function ico(k, w = 25) {
+        return (
+          '<svg aria-hidden="true" width="' +
+          w +
+          '" height="' +
+          w +
+          '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' +
+          (k === 'more' ? 4 : 1.8) +
+          '" stroke-linecap="round" stroke-linejoin="round"><path d="' +
+          icons[k] +
+          '"/></svg>'
+        )
+      }
+      const safe = (t) =>
+        String(t)
+          .replaceAll('&', '&amp;')
+          .replaceAll('<', '&lt;')
+          .replaceAll('>', '&gt;')
+          .replaceAll('"', '&quot;')
+      const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7)
+      const { thread, name: slug, title, command } = config
+      const key = 'manta:' + thread + ':' + slug
+      document.title = title + ' · Manta'
+      let editions = []
+      const empty = () => ({
+        v: editions.length - 1,
+        p: 0,
+        strokes: {},
+        notes: [],
+        jobs: [],
+        showChanges: true,
+        approved: false,
+      })
+      let s = empty(),
+        tool = 'pen',
+        undo = [],
+        redo = [],
+        active = null,
+        drawing = null,
+        toastTimer,
+        online = false,
+        busy = false
+      async function boot() {
+        editions = await api('editions.json')
+        s = empty()
+        try {
+          const prior = JSON.parse(localStorage.getItem(key))
+          if (prior && editions[prior.v]?.id === prior.file) {
+            s = prior
+            if (s.known < last()) s.newVersion = last()
+          }
+        } catch {}
+        size()
+        render()
+        connect()
+      }
+      const save = () => {
+        s.file = editions[s.v].id
+        s.known = last()
+        try {
+          localStorage.setItem(key, JSON.stringify(s))
+        } catch {
+          if (online) toast('Browser storage is full. Keep this tab open.')
+        }
+      }
+      const panel = $('#panel'),
+        veil = $('#veil'),
+        paper = $('#paper'),
+        canvas = $('#ink')
+      const page = () => s.v + '-' + s.p
+      const ink = () => s.strokes[page()] || []
+      const allNotes = () => s.notes.filter((n) => n.v === s.v)
+      const visible = () => allNotes().filter((n) => n.p === s.p)
+      const last = () => editions.length - 1
+      const label = (v) => 'Draft ' + String(v + 1).padStart(2, '0')
+      const jobs = (n) => s.jobs.filter((j) => j.note === n.id)
+      const openJob = (j) => !['done', 'error'].includes(j.state)
+      const waiting = (n) => !!n.due || jobs(n).some(openJob)
+      const unread = () => s.notes.filter((n) => !n.seen && jobs(n).some((j) => j.state === 'done'))
+      const latestRev = () => s.jobs.findLast((j) => j.kind === 'revise' && j.v === s.v)
+      const pages = (v) => editions[v].pages
+      const fields = (v, p) => pages(v)[p]
+      const pending = () => s.jobs.some((j) => j.kind === 'revise' && openJob(j))
+      const later = () => latestRev() && s.later
+      const basePath = (v) => 'drafts/' + editions[v].id
+      const pageFile = (v, p) => basePath(v) + '/' + (p + 1) + '.png'
+      function doc(v, p) {
+        const page = fields(v, p)
+        return (
+          '<img id="pdfPage" draggable="false" alt="' +
+          safe(page.title) +
+          '" src="' +
+          pageFile(v, p) +
+          '"><section class="page"></section>' +
+          (v && changed(p)
+            ? '<div data-field="diagram" class="edit" style="position:absolute;top:98px;height:840px;pointer-events:none"></div>'
+            : '')
+        )
+      }
+      async function textLayer(v, p) {
+        const layer = paper.querySelector('.page')
+        const { words, links } = await api(basePath(v) + '/' + (p + 1) + '.json')
+        if (!layer.isConnected) return
+        for (const [[x, y, r, b], target] of links) {
+          const a = document.createElement('a')
+          a.style.cssText =
+            'position:absolute;z-index:1;left:' +
+            x +
+            'px;top:' +
+            y +
+            'px;width:' +
+            (r - x) +
+            'px;height:' +
+            (b - y) +
+            'px'
+          if (typeof target === 'number') {
+            a.href = '#page-' + (target + 1)
+            a.onclick = (e) => {
+              e.preventDefault()
+              go(v, target)
+            }
+          } else {
+            a.href = target
+            a.target = '_blank'
+            a.rel = 'noopener noreferrer'
+          }
+          a.title = typeof target === 'number' ? 'Go to page ' + (target + 1) : target
+          layer.append(a)
+        }
+        const measure = document.createElement('canvas').getContext('2d')
+        for (const [x, y, right, bottom, text] of words) {
+          const word = document.createElement('span')
+          word.className = 'word'
+          const size = bottom - y
+          measure.font = size + 'px Charter,Georgia,serif'
+          const scale = (right - x) / Math.max(1, measure.measureText(text).width)
+          word.style.cssText =
+            'left:' + x + 'px;top:' + y + 'px;font-size:' + size + 'px;transform:scaleX(' + scale + ')'
+          word.textContent = text + ' '
+          layer.append(word)
+        }
+      }
+      const endpoint = '__review/'
+      async function api(path, body) {
+        const res = await fetch(path, {
+          cache: 'no-store',
+          signal: AbortSignal.timeout(26000),
+          ...(body
+            ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }
+            : {}),
+        })
+        if (!res.ok) throw Error('Request failed (' + res.status + ').')
+        return res.json()
+      }
+      const stateText = (j) =>
+        ({
+          queued: 'Queued',
+          sending: 'Sending ink…',
+          waiting: 'Waiting for T3…',
+          done: 'Reply ready',
+          error: j.error,
+        })[j.state]
+      function enqueue(kind, n, reply) {
+        const v = n?.v ?? s.v,
+          p = n?.p ?? s.p,
+          id = uid()
+        const data = {
+          id,
+          kind,
+          v,
+          p,
+          file: editions[v].id,
+          note: n?.id,
+          reply,
+          ink: pages(v).map((_, i) => s.strokes[v + '-' + i] || []),
+          discussion: s.jobs
+            .filter((j) => j.v === v && j.state === 'done' && s.notes.some((m) => m.id === j.note))
+            .map((j) => ({ page: j.p + 1, ref: j.id, note: j.note, reply: j.answer })),
+        }
+        const bytes = new TextEncoder().encode(JSON.stringify(data))
+        if (bytes.length > 2000000) {
+          if (n) delete n.due
+          toast('This review is too large to send. Save the marked PDF.')
+          return
+        }
+        let parts = []
+        for (let i = 0; i < bytes.length; i += 5700)
+          parts.push(btoa(String.fromCharCode(...bytes.subarray(i, i + 5700))))
+        const job = { id, v, p, kind, note: n?.id, reply, state: 'queued', parts }
+        s.jobs.push(job)
+        if (n) {
+          delete n.due
+          n.seen = true
+          n.old = false
+          if (reply) n.draft = []
+        }
+        if (kind === 'revise') s.later = false
+        else if (latestRev()) s.later = true
+        save()
+        status()
+        pins()
+        pump()
+      }
+      function description(j) {
+        const op =
+          j.kind === 'revise'
+            ? 'Revise the document from all marked pages and discussion. Publish the actual edits using the command below.'
+            : j.kind === 'follow'
+              ? 'Read my new handwritten follow-up in context and answer it.'
+              : 'Interpret the newest ink in context. Answer my question, challenge a risky instruction, or briefly acknowledge a mark. Treat scratch work as exploratory.'
+        const task =
+          j.kind === 'revise'
+            ? 'Publish the new Manta PDF with ' +
+              command +
+              ' publish ' +
+              j.id +
+              ' /absolute/path/revised.pdf. If blocked, explain what needs my judgment.'
+            : 'Leave the draft unchanged.'
+        return {
+          id: 'ink-' + j.id,
+          heading:
+            title +
+            ' · ' +
+            label(j.v) +
+            ' · ' +
+            (j.kind === 'revise' ? 'Revision request' : 'Page ' + (j.p + 1) + ' · Handwriting'),
+          text:
+            op +
+            ' Run ' +
+            command +
+            ' read ' +
+            j.id +
+            ' and inspect the printed PNG paths. The left bar identifies the latest group. ' +
+            task +
+            ' Document review only. No implementation or external actions. Your reply appears beside the ink. Keep it short and plain.',
+        }
+      }
+      async function dispatch(j) {
+        j.state = 'sending'
+        save()
+        for (let i = 0; i < j.parts.length; i++) {
+          await api('../' + slug + '-ink/__review/notes', {
+            id: j.id + '-' + i,
+            heading: 'Pen strokes',
+            quote: String(j.parts.length),
+            text: j.parts[i],
+          })
+        }
+        const msg = description(j)
+        await api(endpoint + 'notes', msg)
+        await api(endpoint + 'send', { ids: [msg.id] })
+        j.state = 'waiting'
+        delete j.parts
+        save()
+      }
+      async function receive(j) {
+        const data = await api(endpoint + 'chat')
+        const item = data.find((a) => a.questions.some((q) => q.id === 'ink-' + j.id))
+        if (!item || item.status === 'input' || item.status === 'working' || item.status === 'waiting') return
+        if (item.status !== 'done' || !item.reply) throw Error('T3 did not finish this turn.')
+        j.answer = item.reply
+        if (j.kind === 'revise') {
+          editions = await api('editions.json')
+          const index = editions.findIndex((d) => d.id === j.id)
+          if (index > 0) {
+            s.approved = false
+            j.version = index
+            s.newVersion = index
+          }
+        }
+        j.state = 'done'
+        const n = s.notes.find((n) => n.id === j.note)
+        if (n) n.seen = false
+      }
+      function updateLive(j) {
+        save()
+        status()
+        pins()
+        if (veil.hidden || drawing || editor) return
+        if (active && active.id === j.note) note(active.id)
+        else if (panel.getAttribute('aria-label') === 'Review activity') feed()
+        else if (panel.getAttribute('aria-label') === 'Review ' + label(s.v)) review()
+      }
+      let nextCheck = 0
+      async function pump() {
+        if (!online || busy || Date.now() < nextCheck) return
+        const j = s.jobs.find(openJob)
+        if (!j) return
+        busy = true
+        try {
+          if (j.state === 'queued' || j.state === 'sending') await dispatch(j)
+          else await receive(j)
+          nextCheck = j.state === 'waiting' ? Date.now() + 3200 : 0
+          j.failures = 0
+        } catch (err) {
+          j.failures = (j.failures || 0) + 1
+          nextCheck = Date.now() + 4500
+          if (j.state !== 'waiting' || j.failures >= 3) {
+            j.state = 'error'
+            j.error = err.message
+            toast('Check Review activity for a delivery problem.')
+          }
+        } finally {
+          busy = false
+          updateLive(j)
+        }
+      }
+      async function connect() {
+        const indicator = $('#caption span')
+        if (location.protocol === 'file:' || !location.pathname.startsWith('/' + slug + '/')) return
+        try {
+          const c = await api(endpoint + 'config')
+          if (!c.chatEnabled || c.threadId !== thread) throw Error()
+          online = true
+          indicator.classList.add('on')
+          indicator.textContent = 'Live T3 · T to type · P to draw · Ink sends after 5 seconds'
+          status()
+          pins()
+          pump()
+        } catch {
+          indicator.textContent = 'T3 disconnected · Ink stays here until reconnection'
+          setTimeout(connect, 10000)
+        }
+      }
+      setInterval(() => {
+        if (!online || drawing || editor) return
+        for (const n of visible()) {
+          if (!n.due) continue
+          const b = document.querySelector('.soon[data-id="' + n.id + '"]')
+          if (b && b.dataset.seconds !== String(Math.ceil((n.due - Date.now()) / 1000))) {
+            b.dataset.seconds = String(Math.ceil((n.due - Date.now()) / 1000))
+            b.innerHTML = ring(n)
+          }
+        }
+        for (const n of s.notes)
+          if (n.due && n.due <= Date.now()) {
+            enqueue('ink', n)
+            if (active === n) note(n.id)
+          }
+        pump()
+      }, 500)
+
+      for (const b of document.querySelectorAll('button[title]')) {
+        b.setAttribute('aria-label', b.title)
+        if (icons[b.dataset.action]) b.innerHTML = ico(b.dataset.action)
+      }
+      $('#review').innerHTML = 'Review ' + ico('down', 19)
+      const screenWidthMM = (1920 / 300) * 25.4
+      const deviceW = (182.6 * 768) / screenWidthMM,
+        deviceH = (251.3 * 768) / screenWidthMM
+      let mode = 'fit',
+        calibration
+      const storageId = () => 'manta.mm.' + [screen.width, screen.height, devicePixelRatio].join('-')
+      function calibrated() {
+        try {
+          return Number(localStorage.getItem(storageId())) || calibration?.[storageId()]
+        } catch {
+          return calibration?.[storageId()]
+        }
+      }
+      const ruler = $('#ruler'),
+        slider = $('#calLength')
+      for (let i = 1; i < 50; i++)
+        ruler.insertAdjacentHTML(
+          'beforeend',
+          '<i style="left:' + 2 * i + '%" class="' + (i % 10 ? '' : 'long') + '"></i>',
+        )
+      function measureLine() {
+        ruler.style.width = slider.value + 'px'
+      }
+      slider.oninput = measureLine
+      function calibrate() {
+        $('#cal').showModal()
+        slider.max = Math.min(650, $('#cal').clientWidth - 51)
+        slider.value = calibrated() || (50 * 96) / 25.4
+        measureLine()
+      }
+      function choose(which) {
+        if (which === 'actual' && !calibrated()) return calibrate()
+        mode = which
+        size()
+        const wrap = $('#viewport')
+        wrap.scrollLeft = (wrap.scrollWidth - wrap.clientWidth) / 2
+        wrap.scrollTop = 0
+      }
+      function size() {
+        const wrap = $('#viewport'),
+          box = $('#shell')
+
+        const room = Math.max(340, innerHeight - $('#bar').offsetHeight - 64)
+        const factor = calibrated()
+        if (mode === 'actual' && !factor) mode = 'fit'
+        const scale =
+          mode === 'actual'
+            ? (factor * screenWidthMM) / 50 / 768
+            : mode === 'pixels'
+              ? 2.5 / devicePixelRatio
+              : Math.min(688 / deviceW, (wrap.clientWidth - 12) / deviceW, room / deviceH)
+        box.style.width = deviceW * scale + 'px'
+        box.style.height = deviceH * scale + 'px'
+        $('#device').style.transform = 'scale(' + scale + ')'
+        for (const b of document.querySelectorAll('#modes button')) {
+          const match = b.dataset.action === mode
+          b.classList.toggle('selected', match)
+          b.setAttribute('aria-pressed', match)
+        }
+      }
+      new ResizeObserver(size).observe($('#bar'))
+      window.addEventListener('resize', size)
+      window.addEventListener('load', size)
+      function toast(msg) {
+        clearTimeout(toastTimer)
+        $('#message').textContent = msg
+        $('#message').hidden = false
+        toastTimer = setTimeout(() => ($('#message').hidden = true), 2800)
+      }
+      const handFont = 'bold 27px "Bradley Hand","Segoe Print",cursive'
+      const lineHeight = 34
+      let editor = null
+      function typeset(value, x, y, width, height) {
+        const measure = canvas.getContext('2d')
+        measure.font = handFont
+        const size = (line) => Math.ceil(measure.measureText(line).width)
+        const limit = width === 768 ? width - 76 : width - 24,
+          lines = []
+        for (const paragraph of value.split('\n')) {
+          let line = ''
+          for (const token of paragraph.match(/\S+|\s+/gu) || []) {
+            if (line && size(line + token) > limit) {
+              lines.push(line.trimEnd())
+              line = ''
+            }
+            for (const char of token) {
+              if (size(line + char) > limit) {
+                lines.push(line)
+                line = ''
+              }
+              line += char
+            }
+          }
+          lines.push(line.trimEnd())
+        }
+        const w = Math.max(1, ...lines.map(size)),
+          h = lines.length * lineHeight
+        const left = Math.max(12, Math.min(x, width - w - 12)),
+          top = Math.max(5, Math.min(y - 17, height - h - 5))
+        return {
+          lines,
+          pts: [
+            [left, top],
+            [left + w, top + h],
+          ],
+        }
+      }
+      function typeInk(reply, x, y) {
+        $('#message').hidden = true
+        const target = reply ? $('#reply') : canvas
+        const editing = reply ? active.draft.find((t) => t.lines) : null
+        if (editing) {
+          x = editing.pts[0][0]
+          y = editing.pts[0][1] + 17
+        }
+        const width = target.width / density(target),
+          height = target.height / density(target)
+        const input = document.createElement('textarea')
+        input.className = 'hand'
+        input.rows = 1
+        input.maxLength = 480
+        input.spellcheck = false
+        if (editing) input.value = editing.lines.join('\n')
+        input.setAttribute('aria-label', reply ? 'Type a follow-up' : 'Type a page note')
+        input.placeholder = reply ? 'Type a follow-up…' : 'Type a note…'
+        input.style.font = handFont
+        input.style.lineHeight = lineHeight + 'px'
+        const box = document.createElement('div')
+        box.className = 'writing'
+        box.append(input)
+        const host = target.parentElement
+        host.append(box)
+        const anchorX = target.offsetLeft,
+          anchorY = target.offsetTop
+        let text = '',
+          mark
+        function layout() {
+          const next = typeset(input.value, x, y, width, height)
+          if (next.pts[1][1] - next.pts[0][1] > height - 10) {
+            input.value = text
+            toast('That note won’t fit here. Try a shorter line.')
+            return
+          }
+          text = input.value
+          mark = next
+          const [[left, top], [right, bottom]] = mark.pts
+          const w = Math.min(width - 4, Math.max(168, right - left + 20))
+          Object.assign(box.style, {
+            left: anchorX + Math.max(2, Math.min(width - w - 2, left - 8)) + 'px',
+            top: anchorY + top - 4 + 'px',
+            width: w + 'px',
+          })
+          input.style.height = bottom - top + 8 + 'px'
+          if (reply) $('#sendInk').disabled = !text.trim() && !active.draft.length
+        }
+        const finish = (cancel) => {
+          if (editor?.input !== input) return
+          editor = null
+          box.remove()
+          if (!cancel && text.trim()) {
+            if (editing) Object.assign(editing, mark)
+            else if (reply) active.draft.push(mark)
+            else {
+              record()
+              group(mark)
+              ;(s.strokes[page()] ??= []).push(mark)
+            }
+          }
+          if (reply) {
+            draw(target, active.draft)
+            $('#sendInk').disabled = !active.draft.length
+          } else for (const n of visible()) if (n.due) n.due = Date.now() + 5000
+          refresh()
+        }
+        editor = { input, finish, reply }
+        input.oninput = layout
+        input.onkeydown = (e) => {
+          e.stopPropagation()
+          if (e.isComposing) return
+          if (e.key === 'Escape') {
+            e.preventDefault()
+            finish(true)
+          }
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault()
+            finish(false)
+            if (reply && (e.metaKey || e.ctrlKey)) actions.send()
+          }
+        }
+        layout()
+        input.focus({ preventScroll: true })
+        input.setSelectionRange(input.value.length, input.value.length)
+      }
+      document.addEventListener(
+        'pointerdown',
+        (e) => {
+          if (editor && !editor.input.contains(e.target)) editor.finish(false)
+        },
+        true,
+      )
+      const density = (c) => (c.width === 1920 ? 2.5 : 2)
+      function drawText(ctx, t) {
+        const [[x, y], [r]] = t.pts
+        ctx.save()
+        ctx.setTransform(density(ctx.canvas), 0, 0, density(ctx.canvas), 0, 0)
+        ctx.font = handFont
+        ctx.fillStyle = '#080808'
+        ctx.textBaseline = 'middle'
+        ctx.lineJoin = 'round'
+        ctx.strokeStyle = 'white'
+        ctx.lineWidth = 3.6
+        for (const [i, line] of t.lines.entries()) {
+          const baseline = y + lineHeight * (i + 0.5)
+          ctx.strokeText(line, x, baseline, r - x + 2)
+          ctx.fillText(line, x, baseline, r - x + 2)
+        }
+        ctx.restore()
+      }
+      function stroke(c, t) {
+        if (t.lines) return drawText(c.getContext('2d'), t)
+        const ctx = c.getContext('2d'),
+          a = t.pts
+        ctx.setTransform(density(ctx.canvas), 0, 0, density(ctx.canvas), 0, 0)
+        ctx.strokeStyle = '#080808'
+        ctx.lineWidth = t.w || 3.4
+        ctx.lineCap = 'round'
+        ctx.lineJoin = 'round'
+        ctx.beginPath()
+        ctx.moveTo(...a[0])
+        if (a.length === 1) ctx.lineTo(a[0][0] + 0.4, a[0][1] + 0.4)
+        for (let i = 1; i < a.length; i++) {
+          let p = a[i],
+            q = a[i + 1]
+          if (q) ctx.quadraticCurveTo(p[0], p[1], (p[0] + q[0]) / 2, (p[1] + q[1]) / 2)
+          else ctx.lineTo(...p)
+        }
+        ctx.stroke()
+      }
+      function draw(c, list) {
+        c.width = c.width
+        for (const t of list) stroke(c, t)
+      }
+      function point(c, e) {
+        const b = c.getBoundingClientRect()
+        return [
+          Math.round(((e.clientX - b.left) * c.width) / b.width) / density(c),
+          Math.round(((e.clientY - b.top) * c.height) / b.height) / density(c),
+        ]
+      }
+      function snapshot() {
+        return JSON.stringify([ink(), visible(), s.later])
+      }
+      function apply(f, t) {
+        if (!f.length) return
+        t.push(snapshot())
+        const [list, items, late] = JSON.parse(f.pop())
+        for (const n of items) if (n.due && jobs(n).length) delete n.due
+        s.strokes[page()] = list
+        s.notes = s.notes.filter((n) => n.v !== s.v || n.p !== s.p).concat(items)
+        s.later = late
+        refresh()
+      }
+      function record() {
+        undo.push(snapshot())
+        if (undo.length > 45) undo.shift()
+        redo = []
+      }
+      function group(t) {
+        const p = t.lines
+          ? [t.pts[0][0], (t.pts[0][1] + t.pts[1][1]) / 2]
+          : t.pts[Math.floor(t.pts.length / 2)]
+        let n = visible().findLast((n) => n.due)
+        if (!n) {
+          n = { id: uid(), v: s.v, p: s.p, seen: true, y: p[1], draft: [] }
+          s.notes.push(n)
+        }
+        for (const m of visible()) if (m.due || m === n) m.due = Date.now() + 5000
+        t.id = n.id
+        if (latestRev()) s.later = true
+      }
+      function erase(pt) {
+        const prev = ink()
+        const hit = prev.filter((t) =>
+          t.lines
+            ? pt.every((v, i) => v >= t.pts[0][i] - 4 && v <= t.pts[1][i] + 4)
+            : t.pts.some(([x, y], i) => {
+                let [a, b] = t.pts[i - 1] || [x, y],
+                  u = x - a,
+                  v = y - b,
+                  d = Math.max(0, Math.min(1, ((pt[0] - a) * u + (pt[1] - b) * v) / (u * u + v * v || 1)))
+                return Math.hypot(pt[0] - a - u * d, pt[1] - b - v * d) < 13
+              }),
+        )
+        if (!hit.length) return
+        if (!drawing.hit) {
+          record()
+          drawing.hit = true
+        }
+        s.strokes[page()] = prev.filter((t) => !hit.includes(t))
+        s.notes = s.notes.filter((n) => !hit.some((t) => n.id === t.id) || ink().some((t) => n.id === t.id))
+        if (latestRev()) s.later = true
+        draw(canvas, ink())
+        pins()
+      }
+      function bind(c, reply) {
+        c.onpointerdown = (e) => {
+          if (!e.isPrimary || drawing || e.button !== 0) return
+          e.preventDefault()
+          const pt = point(c, e)
+          if (!reply && tool === 'type') {
+            typeInk(false, ...pt)
+            return
+          }
+          c.setPointerCapture(e.pointerId)
+          drawing = {
+            pts: [pt],
+            id: e.pointerId,
+            w: e.pointerType === 'pen' ? 2.8 : 3.4,
+            erase: !reply && tool === 'eraser',
+          }
+          if (drawing.erase) erase(pt)
+          else stroke(c, drawing)
+        }
+        c.onpointermove = (e) => {
+          if (!drawing || drawing.id !== e.pointerId) return
+          const pt = point(c, e)
+          if (drawing.erase) {
+            erase(pt)
+            return
+          }
+          drawing.pts.push(pt)
+          draw(c, (reply ? active.draft : ink()).concat(drawing))
+        }
+        c.onlostpointercapture = (e) => {
+          if (!drawing || drawing.id !== e.pointerId) return
+          if (!drawing.erase) {
+            if (reply) {
+              active.draft.push(drawing)
+              $('#sendInk').disabled = false
+            } else {
+              record()
+              group(drawing)
+              ;(s.strokes[page()] ??= []).push(drawing)
+            }
+          }
+          drawing = null
+          refresh()
+        }
+      }
+      bind(canvas, false)
+      function ring(n) {
+        const count = Math.max(1, Math.min(5, Math.ceil((n.due - Date.now()) / 1000)))
+        return (
+          '<svg viewBox="0 0 46 46" aria-hidden="true">' +
+          Array.from(
+            { length: 5 },
+            (_, i) =>
+              '<circle cx="23" cy="23" r="20" fill="none" stroke="' +
+              (i < count ? '#111' : '#ddd') +
+              '" stroke-width="3" stroke-dasharray="22 104" transform="rotate(' +
+              (i * 72 - 86) +
+              ' 23 23)"/>',
+          ).join('') +
+          '<path d="M23 32V14m-8 8 8-8 8 8" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        )
+      }
+      function pins() {
+        const holder = $('#pins')
+        holder.innerHTML = ''
+        if (s.v && s.showChanges) {
+          const area = paper.getBoundingClientRect(),
+            scale = area.width / 768
+          for (const [i, a] of paper.querySelectorAll('.edit').entries()) {
+            const r = a.getBoundingClientRect()
+            holder.insertAdjacentHTML(
+              'beforeend',
+              '<button class="change" title="Compare this passage" aria-label="Compare this passage" data-action="diff" data-id="' +
+                a.dataset.field +
+                '" style="top:' +
+                (r.top - area.top) / scale +
+                'px;height:' +
+                r.height / scale +
+                'px"></button>',
+            )
+          }
+        }
+        let used = []
+        for (let n of visible().sort((a, b) => a.y - b.y)) {
+          const coords = ink()
+            .filter((t) => t.id === n.id)
+            .flatMap((t) => t.pts)
+          const right = coords.reduce((r, p) => Math.max(r, p[0]), 0),
+            left = coords.reduce((r, p) => Math.min(r, p[0]), 768)
+          let x = right > 696 ? 6 : left < 70 ? 714 : left < 768 - right ? 6 : 714,
+            y = Math.max(76, Math.min(900, n.y - 22))
+          if (coords.length && left < 54 && right < 706) x = 714
+          let k = 0
+          while (used.some(([a, b]) => Math.abs(x - a) < 48 && Math.abs(y - b) < 48) && k++ < 75) {
+            y += 49
+            if (y > 902) {
+              y = 76
+              x = Math.max(5, x - 49)
+            }
+          }
+          used.push([x, y])
+          if (n.due && online) {
+            holder.insertAdjacentHTML(
+              'beforeend',
+              '<button class="pin soon" data-id="' +
+                n.id +
+                '" aria-label="Send ink now" title="Send ink now" data-action="early" style="left:' +
+                x +
+                'px;top:' +
+                y +
+                'px">' +
+                ring(n) +
+                '</button>',
+            )
+            continue
+          }
+          holder.insertAdjacentHTML(
+            'beforeend',
+            '<button data-action="note" data-id="' +
+              n.id +
+              '" aria-label="Open annotation" class="pin ' +
+              (!waiting(n) && !n.seen ? 'fresh' : '') +
+              '" style="left:' +
+              x +
+              'px;top:' +
+              y +
+              'px">' +
+              ico(waiting(n) ? 'more' : jobs(n).at(-1)?.state === 'error' ? 'warning' : 'activity', 23) +
+              '</button>',
+          )
+        }
+      }
+      function status() {
+        const activity = $('#activity'),
+          count = unread().length
+        const title = s.jobs.some((j) => j.state === 'error')
+          ? 'Check T3'
+          : s.newVersion
+            ? label(s.newVersion) + ' ready'
+            : pending()
+              ? 'Revising…'
+              : count
+                ? count + ' new'
+                : s.jobs.some(openJob)
+                  ? 'Waiting…'
+                  : ''
+        activity.innerHTML = ico(pending() || s.newVersion ? 'revise' : 'activity', 24) + title
+        activity.classList.toggle('new', !!title)
+        $('#review').innerHTML = (later() ? 'Pending · ' : '') + 'Review ' + ico('down', 18)
+        for (const a of ['pen', 'type', 'eraser', 'select']) {
+          const b = $('[data-action="' + a + '"]')
+          b.classList.toggle('selected', tool === a)
+          b.setAttribute('aria-pressed', tool === a)
+        }
+        $('#doc').className =
+          tool === 'select' ? 'read' : tool === 'eraser' ? 'erase' : tool === 'type' ? 'typing' : ''
+        $('[data-action=undo]').disabled = !undo.length
+        $('[data-action=redo]').disabled = !redo.length
+        $('[data-action=prev]').disabled = s.p === 0
+        $('[data-action=next]').disabled = s.p === pages(s.v).length - 1
+        $('#pager').textContent = label(s.v)
+      }
+      function refresh() {
+        draw(canvas, ink())
+        pins()
+        status()
+        save()
+      }
+      $('#jump').onchange = (e) => {
+        go(s.v, Number(e.target.value))
+        e.target.blur()
+      }
+      function render() {
+        $('#jump').replaceChildren(
+          ...pages(s.v).map((d, i) => new Option(String(i + 1).padStart(2, '0') + ' · ' + d.title, i)),
+        )
+        $('#jump').value = s.p
+        document.querySelector('#pdfLink').href = basePath(s.v) + '/manta.pdf'
+        paper.innerHTML = doc(s.v, s.p)
+        textLayer(s.v, s.p).catch(() => toast('Text selection unavailable'))
+        paper.querySelectorAll('img').forEach((img) => (img.onload = pins))
+        refresh()
+      }
+      function close() {
+        editor?.finish(false)
+        veil.hidden = true
+        panel.innerHTML = ''
+        active = null
+        drawing = null
+        save()
+      }
+      function go(v, p) {
+        close()
+        if (v === s.newVersion) s.newVersion = null
+        s.p = Math.min(p, pages(v).length - 1)
+        s.v = v
+        undo = []
+        redo = []
+        render()
+      }
+      function modal(title, body, menu = false, y = null) {
+        $('#message').hidden = true
+        veil.hidden = false
+        panel.className = menu ? 'menu' : ''
+        panel.style.top = ''
+        panel.setAttribute('aria-label', title)
+        panel.innerHTML =
+          '<div class="bar"><h2>' +
+          title +
+          '</h2><button class="icon" aria-label="Close" data-action="close">' +
+          ico('close') +
+          '</button></div>' +
+          body
+        if (y !== null) {
+          let top = y + 110
+          panel.style.top =
+            (top + panel.offsetHeight < 1004 ? top : Math.max(20, y + 35 - panel.offsetHeight)) + 'px'
+        }
+        panel.scrollTop = 0
+        panel.focus({ preventScroll: true })
+      }
+      function row(action, icon, label, detail = '', id = '') {
+        return (
+          '<button class="row" data-action="' +
+          action +
+          '" data-id="' +
+          id +
+          '">' +
+          ico(icon) +
+          '<span><b>' +
+          label +
+          '</b>' +
+          (detail ? '<small>' + detail + '</small>' : '') +
+          '</span>' +
+          ico('next', 21) +
+          '</button>'
+        )
+      }
+      const cta = (action, label) =>
+        '<button class="solid" data-action="' + action + '">' + label + '</button>'
+      function guide() {
+        modal(
+          'Review with T3',
+          '<p>The paper and ink use the Manta’s 1920 × 2560 grid. Choose Actual size and calibrate with a ruler to match your display. F hides the tools. H shows or hides change indicators. Arrow keys turn pages.</p><p>Use S to select text or follow links. Use P to draw or T to type in a handwriting font. Click the page, type, then press Return to place the note. Shift + Return adds a line. Esc cancels. After five seconds of inactivity, your marks go to this T3 conversation. Tap the ring to send early.</p><p>Tap a filled reply marker to read the answer. Write a follow-up or choose Type, then tap Send.</p><p>Choose Review and then Revise to request a new draft. With change indicators visible, tap a margin line to compare the two versions.</p><p class="muted">Erasing hides a marker here. It cannot withdraw a message already sent. Approval stays simulated. Phone recording, E Ink refresh and offline delivery are outside this trial.</p>',
+        )
+      }
+      function review() {
+        const revision = s.newVersion
+          ? row('revision', 'pages', 'Open ' + label(s.newVersion), 'Read the revision and compare changes.')
+          : ''
+        const action = s.newVersion
+          ? ''
+          : s.v !== last()
+            ? row(
+                'version',
+                'pages',
+                'Review ' + label(last()),
+                'Open the latest draft on this page.',
+                last(),
+              )
+            : pending() && !later()
+              ? '<p>Revision requested</p>'
+              : row(
+                  'revise',
+                  'revise',
+                  later() ? 'Revise again' : 'Revise',
+                  'Send this draft and its annotations to T3.',
+                )
+        const indicators = row(
+          'indicators',
+          'pages',
+          s.showChanges ? 'Hide change indicators' : 'Show change indicators',
+          'H · Toggle the lines beside edited passages.',
+        )
+        modal(
+          'Review ' + label(s.v),
+          revision +
+            action +
+            (s.approved
+              ? '<p>Approved in this simulation.</p>'
+              : row('approve', 'approve', 'Approve draft', 'Simulation only.')) +
+            indicators +
+            row('print', 'print', 'Print or save as PDF') +
+            row('guide', 'guide', 'About this trial') +
+            row('reset', 'revise', 'Start over'),
+          true,
+        )
+      }
+      function changed(i) {
+        return s.v > 0 && fields(s.v, i).digest !== fields(s.v - 1, i)?.digest
+      }
+      function historyList() {
+        modal(
+          'Pages and drafts',
+          pages(s.v)
+            .map((_, i) =>
+              row(
+                'page',
+                'pages',
+                i + 1 + ' &nbsp; ' + safe(fields(s.v, i).title),
+                [changed(i) ? 'Changed' : '', (s.strokes[s.v + '-' + i] || []).length ? 'Marked' : '']
+                  .filter(Boolean)
+                  .join(' · '),
+                i,
+              ),
+            )
+            .join('') +
+            editions
+              .map((_, v) =>
+                v === s.v ? '' : row('version', 'revise', 'Open ' + label(v), pages(v).length + ' pages', v),
+              )
+              .join(''),
+        )
+      }
+      function feed() {
+        const revisions = s.jobs
+          .filter((j) => j.kind === 'revise')
+          .reverse()
+          .map((j) =>
+            row(
+              j.version ? 'version' : 'details',
+              'revise',
+              j.version ? label(j.version) + ' ready' : 'Revision · ' + label(j.v),
+              safe((j.answer || stateText(j)).slice(0, 100)),
+              j.version || j.id,
+            ),
+          )
+          .join('')
+        const notes = s.notes
+          .slice()
+          .reverse()
+          .map((n) => {
+            const j = jobs(n).at(-1)
+            const detail = n.due ? 'Waiting for a pause' : j?.answer || (j && stateText(j)) || 'Saved locally'
+            return row(
+              'note',
+              'activity',
+              label(n.v) + ' · Page ' + (n.p + 1) + (n.seen ? '' : ' · New'),
+              safe(detail.slice(0, 95)),
+              n.id,
+            )
+          })
+          .join('')
+        modal('Review activity', revisions + notes || '<p>Write on a page to start a conversation.</p>')
+      }
+      function note(id) {
+        const n = s.notes.find((n) => n.id === id)
+        if (!n) return
+        if (s.v !== n.v || s.p !== n.p) go(n.v, n.p)
+        n.seen = true
+        n.draft ??= []
+        active = n
+        const items = jobs(n)
+          .map((j) => {
+            let prev = ''
+            if (j.reply) {
+              const c = document.createElement('canvas')
+              c.width = 1120
+              c.height = 296
+              draw(c, j.reply)
+              prev = '<img class="sent" alt="Your follow-up" src="' + c.toDataURL() + '">'
+            }
+            return (
+              prev +
+              '<p style="white-space:pre-wrap;overflow-wrap:anywhere">' +
+              safe(j.answer || stateText(j)) +
+              '</p>' +
+              (j.state === 'error' ? row('retry', 'revise', 'Retry', '', j.id) : '')
+            )
+          })
+          .join('')
+        modal(
+          'Page ' + (n.p + 1) + ' · T3',
+          items +
+            (n.due
+              ? '<p>Waiting for a pause…</p>'
+              : !items
+                ? row('ask', 'activity', 'Send this mark to T3', '', '' + n.id)
+                : '') +
+            '<div class="replyHead"><p class="muted">Write a follow-up</p><button data-action="typeReply" title="Type a reply (T)">Type</button></div><div class="replyPad"><canvas id="reply" width="1120" height="296" aria-label="Handwritten reply"></canvas></div><div class="actions"><button data-action="clearReply">Clear</button><button class="solid" id="sendInk" data-action="send" ' +
+            (n.draft.length ? '' : 'disabled') +
+            '>Send</button></div>',
+          false,
+          n.y,
+        )
+        draw($('#reply'), n.draft)
+        bind($('#reply'), true)
+        panel.scrollTop = panel.scrollHeight
+        refresh()
+      }
+      function compare(k) {
+        if (!fields(s.v - 1, s.p)) return modal('Page ' + (s.p + 1), '<p>New page in ' + label(s.v) + '.</p>')
+        const frag = (v) =>
+          '<div class="smallcap">' +
+          label(v) +
+          '</div><p class="excerpt">' +
+          (k === 'diagram'
+            ? '<img alt="Page containing the diagram" style="width:100%" src="' + pageFile(v, s.p) + '">'
+            : safe(fields(v, s.p)[k])) +
+          '</p>'
+        modal(
+          'Page ' + (s.p + 1) + ' · What changed',
+          frag(s.v - 1) +
+            frag(s.v) +
+            row('version', 'undo', 'See the previous page', 'Includes your handwriting.', s.v - 1),
+        )
+      }
+
+      function printPages() {
+        $('#printing').innerHTML = pages(s.v)
+          .map((_, p) => {
+            const c = document.createElement('canvas')
+            c.width = 1920
+            c.height = 2560
+            draw(c, s.strokes[s.v + '-' + p] || [])
+            return (
+              '<div class="leaf"><img src="' + pageFile(s.v, p) + '"><img src="' + c.toDataURL() + '"></div>'
+            )
+          })
+          .join('')
+      }
+      window.addEventListener('beforeprint', printPages)
+      function revision() {
+        if (s.newVersion) go(s.newVersion, s.p)
+      }
+      function needsLive() {
+        if (online) return false
+        toast('Open the live review to send to T3.')
+        return true
+      }
+      const actions = {
+        fit: () => choose('fit'),
+        actual: () => choose('actual'),
+        pixels: () => choose('pixels'),
+        measure: calibrate,
+        cancelCal: () => $('#cal').close(),
+        useCal: () => {
+          const length = Number(slider.value)
+          calibration = { [storageId()]: length }
+          try {
+            localStorage.setItem(storageId(), String(length))
+          } catch {}
+          $('#cal').close()
+          choose('actual')
+        },
+        indicators: () => {
+          s.showChanges = !s.showChanges
+          close()
+          pins()
+        },
+        focus: () => {
+          $('[data-action=focus]').textContent = $('#bar').classList.toggle('focus')
+            ? 'Show tools'
+            : 'Hide tools'
+        },
+        early: (id) => {
+          const n = s.notes.find((t) => t.id === id)
+          if (n?.due && online) enqueue('ink', n)
+        },
+
+        pen: () => {
+          tool = 'pen'
+          status()
+        },
+        type: () => {
+          tool = 'type'
+          status()
+          toast('Click the page to type. Return places the note. Esc cancels.')
+        },
+        eraser: () => {
+          tool = 'eraser'
+          status()
+        },
+        select: () => {
+          tool = 'select'
+          status()
+          toast('Select text or follow a link.')
+        },
+        undo: () => apply(undo, redo),
+        redo: () => apply(redo, undo),
+        next: () => go(s.v, Math.min(pages(s.v).length - 1, s.p + 1)),
+        prev: () => go(s.v, Math.max(0, s.p - 1)),
+        page: (id) => go(s.v, Number(id)),
+        pages: historyList,
+        history: historyList,
+        guide,
+        close,
+        review,
+        note,
+        diff: compare,
+        activity: feed,
+        version: (id) => go(Number(id), s.p),
+        details: (id) => {
+          const j = s.jobs.find((j) => j.id === id)
+          modal(
+            'Revision request',
+            '<p>' +
+              safe(j.answer || stateText(j)) +
+              '</p>' +
+              (j.state === 'error' ? row('retry', 'revise', 'Retry', '', id) : ''),
+          )
+        },
+        retry: (id) => {
+          if (needsLive()) return
+          const j = s.jobs.find((j) => j.id === id)
+          j.state = j.parts ? 'queued' : 'waiting'
+          j.failures = 0
+          close()
+          status()
+          pump()
+        },
+        ask: (id) => {
+          if (needsLive()) return
+          const n = s.notes.find((n) => n.id === id)
+          enqueue('ink', n)
+          note(id)
+        },
+        typeReply: () =>
+          typeInk(
+            true,
+            12,
+            active.draft.reduce((y, t) => t.pts.reduce((m, p) => Math.max(m, p[1] + 24), y), 25),
+          ),
+        clearReply: () => {
+          active.draft = []
+          draw($('#reply'), [])
+          $('#sendInk').disabled = true
+          save()
+        },
+        send: () => {
+          if (!active?.draft.length || needsLive()) return
+          enqueue('follow', active, active.draft)
+          close()
+          refresh()
+        },
+        revise: () => {
+          if (needsLive()) return
+          close()
+          for (const n of allNotes()) delete n.due
+          enqueue('revise')
+          toast('Revision queued for T3')
+        },
+        revision,
+        approve: () => {
+          if (s.v !== last() || pending() || s.newVersion || later() || allNotes().some(waiting)) {
+            toast('Review the latest edits first.')
+            return
+          }
+          modal(
+            'Approve ' + label(s.v) + '?',
+            '<p>Approval is simulated.</p><div class="actions"><button data-action="close">Cancel</button>' +
+              cta('approved', 'Simulate approval') +
+              '</div>',
+          )
+        },
+        approved: () => {
+          s.approved = true
+          close()
+          refresh()
+          toast('Draft approved in this simulation')
+        },
+        print: async () => {
+          close()
+          printPages()
+          await Promise.all([...document.querySelectorAll('#printing img')].map((i) => i.decode()))
+          window.print()
+        },
+        reset: () =>
+          modal(
+            'Start a fresh review?',
+            '<p>This clears local ink and drafts. Messages already sent remain in T3.</p><div class="actions"><button data-action="close">Cancel</button>' +
+              cta('restart', 'Clear and restart') +
+              '</div>',
+          ),
+        restart: () => {
+          if (s.jobs.some(openJob) || busy) {
+            toast('Wait for T3 to finish.')
+            return
+          }
+          s = empty()
+          tool = 'pen'
+          go(s.v, 0)
+        },
+      }
+      $('#sim').addEventListener('click', (e) => {
+        if (!editions.length) return
+        const b = e.target.closest('button')
+        if (b && !b.disabled) actions[b.dataset.action]?.(b.dataset.id)
+        else if (e.target === veil) close()
+      })
+      window.addEventListener('keydown', (e) => {
+        if (
+          !editions.length ||
+          e.target === document.querySelector('#jump') ||
+          $('#cal').open ||
+          editor ||
+          e.defaultPrevented ||
+          e.composedPath().some((x) => x.id === 'review-layer') ||
+          drawing
+        )
+          return
+        if (e.repeat && e.key === 'h') return
+        if (!veil.hidden) {
+          if (e.key === 'Escape') close()
+          else if (active && e.key === 't' && !e.metaKey && !e.ctrlKey) actions.typeReply()
+          return
+        }
+        let a =
+          e.metaKey || e.ctrlKey
+            ? e.key.toLowerCase() === 'z'
+              ? e.shiftKey
+                ? 'redo'
+                : 'undo'
+              : null
+            : {
+                ArrowLeft: 'prev',
+                ArrowRight: 'next',
+                p: 'pen',
+                e: 'eraser',
+                t: 'type',
+                s: 'select',
+                f: 'focus',
+                h: 'indicators',
+                Escape: 'pen',
+              }[e.key]
+        if (a) {
+          e.preventDefault()
+          actions[a]()
+        }
+      })
+      async function renderInk([background, list, focus]) {
+        const c = document.createElement('canvas')
+        c.width = background ? 1920 : 1120
+        c.height = background ? 2560 : 296
+        const ctx = c.getContext('2d')
+        ctx.fillStyle = 'white'
+        ctx.fillRect(0, 0, c.width, c.height)
+        if (background) {
+          const image = new Image()
+          image.src = 'data:image/png;base64,' + background
+          await image.decode()
+          ctx.drawImage(image, 0, 0)
+        }
+        for (const t of list) stroke(c, t)
+        const ys = list.filter((t) => t.id === focus).flatMap((t) => t.pts.map((p) => p[1]))
+        if (background && ys.length) {
+          ctx.setTransform(2.5, 0, 0, 2.5, 0, 0)
+          ctx.fillStyle = '#444'
+          ctx.fillRect(3, Math.min(...ys) - 4, 5, Math.max(...ys) - Math.min(...ys) + 9)
+        }
+        return c.toDataURL().split(',')[1]
+      }
+      if (location.protocol.startsWith('http'))
+        boot().catch(() => {
+          $('#statusText').textContent = 'Could not load this review. Reload to try again.'
+        })
+    </script>
+  </body>
+</html>

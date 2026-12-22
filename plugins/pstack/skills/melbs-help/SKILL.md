@@ -78,6 +78,7 @@ The default answer is `/melbs-mode`, which runs most of the others when its step
 | Help a reader weigh a decision and see what would change it | [`/writing-for-judgment`](../writing-for-judgment/SKILL.md) |
 | Compare visual treatments and refine the page’s composition | [`/writing-for-aesthetics`](../writing-for-aesthetics/SKILL.md) |
 | Prepare editable HTML and a full-page PDF for the Supernote Manta | [`/writing-for-manta`](../writing-for-manta/SKILL.md) |
+| Review a PDF with a pen and get replies beside your marks in the Manta simulator | [`/review-on-manta`](../review-on-manta/SKILL.md) |
 | Hear the last reply again in plain words | [`/bro`](../bro/SKILL.md) |
 | Give agents a scripted way to drive the app and prove behavior | [`/create-verification-skill`](../create-verification-skill/SKILL.md) |
 | Bring a verification skill and its feature map back in line with the app | [`/maintain-verification-skill`](../maintain-verification-skill/SKILL.md) |

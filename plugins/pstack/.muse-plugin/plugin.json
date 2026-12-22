@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "name": "mstack",
   "displayName": "mstack (Muse port)",
-  "version": "0.9.1550015",
+  "version": "0.9.1550016",
   "description": "If you want to go fast, go deep first. pstack helps you write less, but higher quality code. Rigorous agent workflows you can parallelize with confidence. Muse port of the Claude Code plugin; skills are shared, tool names resolve via skills/melbs-mode/references/muse-tools.md. Original pstack by Lauren Tan (poteto).",
   "compat": {
     "source": "native",
@@ -293,6 +293,11 @@
       {
         "id": "reframe",
         "path": "skills/reframe/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "review-on-manta",
+        "path": "skills/review-on-manta/SKILL.md",
         "enabledDefault": true
       },
       {
