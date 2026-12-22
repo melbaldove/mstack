@@ -19,7 +19,7 @@ From this skill’s directory run the command below with the actual PDF, thread 
 uv run --no-project --with pymupdf --with playwright python scripts/review.py start /absolute/path/plan.pdf --thread "$thread_id" --name plan-review --title "Checkout plan"
 ```
 
-The helper registers the [reader](assets/reader.html) and a separate ink store with Pages for 30 days. It checks the thread binding. Open the printed URL. Check the first and last pages and look below the device for “Live T3”. Never send test ink into a live discussion. Return only the reader URL. Running the same command with the latest PDF renews both registrations. Keep the name for this document and thread alone.
+The helper registers the [reader](assets/reader.html) and a separate ink store with Pages for 30 days. It checks the thread binding. Open the printed URL. Check the first and last pages and check that the toolbar says “Live T3”. Never send test ink into a live discussion. Return only the reader URL. Running the same command with the latest PDF renews both registrations. Keep the name for this document and thread alone.
 
 ## Handle ink and revisions
 

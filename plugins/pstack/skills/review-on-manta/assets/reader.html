@@ -72,24 +72,11 @@
         user-select: none;
         -webkit-user-select: none;
       }
-      .toolbar,
-      footer,
       .actions,
       .bar,
       .row {
         display: flex;
         align-items: center;
-      }
-      .push {
-        margin-left: auto;
-      }
-      #review {
-        border: 1.5px solid #262626;
-        padding: 0 17px;
-        gap: 12px;
-      }
-      #activity.new {
-        font-weight: 650;
       }
       p,
       h2 {
@@ -148,6 +135,7 @@
         padding: 3px 7px;
         overflow: hidden;
         overflow-wrap: anywhere;
+        padding: 1px;
         user-select: text;
         -webkit-user-select: text;
       }
@@ -167,9 +155,6 @@
       }
       #panel .replyHead p {
         margin: 0;
-      }
-      #caption a {
-        color: inherit;
       }
       .pin {
         width: 46px;
@@ -326,113 +311,164 @@
         width: max-content;
         max-width: 680px;
       }
-      #caption {
+      #sim {
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 9px;
-        color: var(--foreground, #555);
-        font: 13px/1.3 var(--ui);
-        flex-wrap: wrap;
-        padding: 10px 0 6px;
-        text-align: center;
+        height: 100dvh;
+        padding: 6px;
       }
-      #caption button {
-        font-weight: 600;
-        text-decoration: underline;
-        text-underline-offset: 3px;
-        padding: 4px;
-      }
-      #caption button:hover {
-        color: #111;
-      }
-
-      #bar {
-        max-width: 700px;
-        margin: auto;
-        padding: 10px 8px 0;
-        font-size: 14px;
-      }
-      #brand,
-      .controls,
-      #modes {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-      }
-      #brand {
-        padding-bottom: 8px;
-        border-bottom: 1px solid #ccc;
-        justify-content: space-between;
-        flex-wrap: wrap;
-      }
-      #brand b {
-        font-weight: 650;
-        letter-spacing: -0.3px;
-        margin-right: auto;
-      }
-      #bar button,
-      #jump {
-        font: 500 14px var(--ui);
-        height: 34px;
-        padding: 0 9px;
-        border: 1px solid #bcbcb7;
-        border-radius: 7px;
-      }
-      #bar button.selected {
-        border-color: var(--ink);
-      }
-      #bar button svg {
-        width: 19px;
-        height: 19px;
-      }
-      #pdfLink {
-        color: inherit;
-        font-size: 13px;
-        padding: 0 6px;
-      }
-      .toolbar,
-      footer {
-        gap: 6px;
-        margin-top: 8px;
-      }
-      .toolbar .split {
-        border-left: 1px solid #ccc;
-        height: 23px;
-        margin: 0 2px;
-      }
-      #jump {
-        flex: 1;
-        min-width: 0;
-        text-overflow: ellipsis;
-        background: white;
-        color: #222;
-      }
-      #bar.focus .toolbar {
-        display: none;
-      }
-      @media (max-width: 650px) {
-        #brand .controls {
-          order: 3;
-          width: 100%;
-        }
+      #sim::before {
+        content: '';
+        width: 62px;
       }
       #viewport {
-        padding: 10px 0 12px;
+        order: 1;
+        flex: none;
+        width: min(var(--width), 100% - 62px);
+        height: 100%;
         overflow: auto;
-        max-width: 100%;
+        display: flex;
+      }
+      #bar {
+        order: 2;
+        flex: none;
+        width: 62px;
+        padding-left: 10px;
+        max-height: 100%;
+        overflow: auto;
+        scrollbar-width: thin;
+      }
+      .toolbar,
+      .toolbar .group {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        gap: 3px;
+      }
+      .toolbar {
+        padding: 5px;
+        border: 1px solid #d8d8d3;
+        border-radius: 14px;
+        background: #fafaf8;
+      }
+      .toolbar button,
+      #pageNumber,
+      #restore {
+        width: 40px;
+        height: clamp(32px, 5.5dvh, 40px);
         position: relative;
+        padding: 0;
+        font: 600 11px var(--ui);
+        border-radius: 8px;
+      }
+      .toolbar svg,
+      #restore svg {
+        width: 20px;
+        height: 20px;
+      }
+      .split {
+        width: 28px;
+        height: 1px;
+        margin: 4px;
+        background: #d8d8d3;
+      }
+      #pageNumber {
+        display: grid;
+        place-items: center;
+        font-variant-numeric: tabular-nums;
+        font-size: 12px;
+      }
+      #pageNumber:hover,
+      #pageNumber:focus-within {
+        background: #e4e4e4;
+      }
+      #jump {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+      }
+      #activity.new,
+      #review.new {
+        background: var(--ink);
+        color: white;
+      }
+      #activity.new {
+        font-size: 10px;
+        line-height: 1.1;
+        overflow-wrap: anywhere;
+        padding: 1px;
+      }
+      #statusText {
+        display: block;
+        text-align: center;
+        margin-top: 10px;
+        color: var(--quiet);
+        font: 500 11px/1.4 var(--ui);
+      }
+      #statusText.on::before {
+        content: '● ';
+        font-size: 9px;
+      }
+      #settings {
+        width: min(310px, 94vw);
+        max-height: 94dvh;
+        border: 1px solid #bbb;
+        border-radius: 14px;
+        padding: 16px;
+        box-shadow: 0 6px 28px #0002;
+        font: 14px/1.45 var(--ui);
+      }
+      #settings button,
+      #pdfLink {
+        padding: 8px;
+        color: inherit;
+        justify-content: flex-start;
+      }
+      #settings button.selected {
+        color: white;
+      }
+      #modes {
+        display: flex;
+        justify-content: space-between;
+        margin: 12px 0 8px;
+        padding: 3px;
+        border-radius: 9px;
+        background: #f1f1ef;
+      }
+      #settings p {
+        border-top: 1px solid #ddd;
+        margin-top: 8px;
+        padding: 12px 8px 0;
+        font-size: 13px;
+        color: var(--quiet);
+      }
+      #restore {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        background: #fff;
+        border: 1px solid #ccc;
+      }
+      #sim.focus::before,
+      #sim.focus #bar,
+      #restore[hidden] {
+        display: none;
+      }
+      #sim.focus #viewport {
+        width: min(var(--width), 100%);
       }
       #shell {
         position: relative;
         overflow: hidden;
-        margin: 0 auto;
-        aspect-ratio: auto;
+        margin: auto;
+        width: var(--width);
+        height: var(--height);
         flex-shrink: 0;
         border-radius: 3.4% / 2.5%;
-        box-shadow:
-          0 1px 3px #0002,
-          0 8px 14px -10px #0004;
       }
       #device {
         position: absolute;
@@ -510,14 +546,6 @@
       #doc.read .page img {
         opacity: 0;
       }
-      #caption {
-        font-size: 13px;
-        padding: 0 14px 8px;
-        gap: 14px;
-      }
-      #caption button {
-        text-decoration: underline;
-      }
       #cal {
         width: min(92%, 710px);
         border: 1px solid #777;
@@ -581,104 +609,42 @@
       .pin.soon:hover {
         background: #eee;
       }
-      #statusText {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
+      @media (max-height: 560px) {
+        .split {
+          margin: 1px;
+        }
       }
-      #statusText:before {
-        content: '';
-        border: 1px solid currentColor;
-        border-radius: 50%;
-        width: 6px;
-        height: 6px;
-      }
-      #statusText.on:before {
-        background: #222;
-      }
-      @media (max-width: 570px) {
-        #bar button,
-        #jump,
-        #pdfLink {
-          font-size: 12px;
-          padding: 0 5px;
+      @media (max-aspect-ratio: 8/11) {
+        #sim {
+          flex-direction: column;
         }
-        #bar button svg {
-          width: 16px;
-          height: 16px;
-        }
-        .toolbar,
-        footer,
-        #modes,
-        .controls {
-          gap: 4px;
-        }
-        .toolbar {
-          flex-wrap: wrap;
-        }
-        #brand b {
-          font-size: 13px;
-        }
-        #caption {
-          flex-wrap: wrap;
-          gap: 4px;
-          font-size: 12px;
-        }
-        #brand {
-          justify-content: space-between;
-        }
-        #brand .controls {
-          order: 3;
-          width: 100%;
-        }
-        .controls {
-          flex-wrap: wrap;
-          justify-content: space-between;
-        }
-        .controls button,
-        #pdfLink {
-          white-space: nowrap;
-        }
-        #caption {
-          padding: 0 5px 12px;
-        }
-        #bar .toolbar button {
-          padding: 0 5px;
-        }
-        #bar .split {
+        #sim::before {
           display: none;
         }
-        #bar button#activity {
-          font-size: 0;
-          gap: 0;
+        #viewport {
+          width: min(var(--width), 100%);
+          flex: 0 1 auto;
+          height: var(--height);
         }
-        #activity.new {
-          background: #333;
-          color: white;
+        #bar {
+          width: min(100%, 570px);
+          padding: 10px 0 0;
         }
-      }
-      @media (max-width: 360px) {
-        #bar button,
-        #bar .toolbar button {
-          padding: 0 3px;
-          gap: 2px;
+        .toolbar,
+        .toolbar .group {
+          flex-direction: row;
+          flex-wrap: wrap;
+          justify-content: center;
         }
-        #bar .toolbar button svg {
-          width: 14px;
-          height: 14px;
+        .toolbar button,
+        #pageNumber {
+          width: clamp(36px, 12vw, 40px);
         }
-        #bar .toolbar {
-          gap: 3px;
+        .split {
+          display: none;
         }
-        #bar button[data-action='focus'] {
-          font-size: 0;
-        }
-        #bar button[data-action='focus']::after {
-          content: 'Hide';
-          font-size: 12px;
-        }
-        #bar.focus button[data-action='focus']::after {
-          content: 'Show';
+        #statusText {
+          margin-top: 5px;
         }
       }
       @media print {
@@ -743,35 +709,49 @@
   <body>
     <main id="sim">
       <div id="bar">
-        <div id="brand">
-          <b>Supernote Manta</b>
-          <div class="controls">
-            <div id="modes" role="group" aria-label="Display scale">
-              <button data-action="fit">Fit</button><button data-action="actual">Actual size</button
-              ><button data-action="pixels" title="One device pixel per display pixel">1:1 pixels</button>
-            </div>
-            <button data-action="measure">Calibrate</button
-            ><button data-action="focus" title="Toggle tools (F)">Hide tools</button>
-          </div>
-          <a id="pdfLink" target="_blank" rel="noopener">PDF ↗</a>
-        </div>
         <nav class="toolbar" aria-label="Review tools">
-          <button data-action="pen" title="Pen (P)"></button>
-          <button data-action="type" title="Type as handwriting (T)"></button>
-          <button data-action="eraser" title="Erase a stroke (E)"></button>
-          <button data-action="select" title="Select text (S)"></button>
+          <div class="group">
+            <button data-action="pen" title="Pen (P)"></button>
+            <button data-action="type" title="Type as handwriting (T)"></button>
+            <button data-action="eraser" title="Erase a stroke (E)"></button>
+            <button data-action="select" title="Select text (S)"></button>
+          </div>
           <i class="split"></i>
-          <button data-action="undo" title="Undo"></button>
-          <button data-action="redo" title="Redo"></button>
-          <button id="activity" class="push" data-action="activity" title="Replies and revisions"></button>
-          <button id="review" data-action="review">Review</button>
+          <div class="group">
+            <button data-action="undo" title="Undo"></button>
+            <button data-action="redo" title="Redo"></button>
+          </div>
+          <i class="split"></i>
+          <div class="group">
+            <button data-action="prev" title="Previous page"></button>
+            <label id="pageNumber">
+              <span aria-hidden="true"></span>
+              <select id="jump" aria-label="Go to page"></select>
+            </label>
+            <button data-action="next" title="Next page"></button>
+            <button data-action="pages" id="pager" title="Pages and drafts"></button>
+          </div>
+          <i class="split"></i>
+          <div class="group">
+            <button id="activity" data-action="activity" title="Replies and revisions"></button>
+            <button id="review" data-action="review">Review</button>
+            <button data-action="more" popovertarget="settings" title="Display settings and help"></button>
+          </div>
         </nav>
-        <footer>
-          <button data-action="prev" title="Previous page"></button>
-          <select id="jump" aria-label="Go to page"></select
-          ><button data-action="pages" id="pager" title="Pages and drafts"></button>
-          <button data-action="next" title="Next page"></button>
-        </footer>
+        <span id="statusText" role="status">Connecting…</span>
+      </div>
+      <div id="settings" popover>
+        <b>Supernote Manta</b>
+        <div id="modes" role="group" aria-label="Display scale">
+          <button data-action="fit">Fit</button>
+          <button data-action="actual">Actual size</button>
+          <button data-action="pixels" title="One device pixel per display pixel">1:1 pixels</button>
+        </div>
+        <button data-action="measure">Calibrate</button>
+        <button data-action="focus">Hide tools (F)</button>
+        <a id="pdfLink" target="_blank" rel="noopener">PDF ↗</a>
+        <p>T to type · P to draw<br />Ink sends after 5 seconds</p>
+        <button data-action="guide">How it works</button>
       </div>
       <dialog id="cal">
         <h2>Match the size of the Manta</h2>
@@ -815,9 +795,7 @@
           </div>
         </div>
       </div>
-      <div id="caption">
-        <span id="statusText">Connecting to T3…</span><button data-action="guide">How it works</button>
-      </div>
+      <button id="restore" data-action="focus" title="Show tools (F)" hidden></button>
     </main>
     <div id="printing" hidden></div>
     <script>
@@ -1151,19 +1129,21 @@
         }
       }
       async function connect() {
-        const indicator = $('#caption span')
+        const indicator = $('#statusText')
         if (location.protocol === 'file:' || !location.pathname.startsWith('/' + slug + '/')) return
         try {
           const c = await api(endpoint + 'config')
           if (!c.chatEnabled || c.threadId !== thread) throw Error()
           online = true
           indicator.classList.add('on')
-          indicator.textContent = 'Live T3 · T to type · P to draw · Ink sends after 5 seconds'
+          indicator.title = 'Ink sends after 5 seconds'
+          indicator.textContent = 'Live T3'
           status()
           pins()
           pump()
         } catch {
-          indicator.textContent = 'T3 disconnected · Ink stays here until reconnection'
+          indicator.textContent = 'Offline'
+          indicator.title = 'Ink stays here until reconnection'
           setTimeout(connect, 10000)
         }
       }
@@ -1189,7 +1169,7 @@
         b.setAttribute('aria-label', b.title)
         if (icons[b.dataset.action]) b.innerHTML = ico(b.dataset.action)
       }
-      $('#review').innerHTML = 'Review ' + ico('down', 19)
+      $('#restore').innerHTML = ico('pen')
       const screenWidthMM = (1920 / 300) * 25.4
       const deviceW = (182.6 * 768) / screenWidthMM,
         deviceH = (251.3 * 768) / screenWidthMM
@@ -1229,10 +1209,11 @@
         wrap.scrollTop = 0
       }
       function size() {
-        const wrap = $('#viewport'),
-          box = $('#shell')
-
-        const room = Math.max(340, innerHeight - $('#bar').offsetHeight - 64)
+        const sim = $('#sim')
+        const bar = $('#bar')
+        const stacked = getComputedStyle(sim).flexDirection === 'column'
+        const width = sim.clientWidth - 12 - (stacked ? 0 : bar.offsetWidth)
+        const height = sim.clientHeight - 12 - (stacked ? bar.offsetHeight : 0)
         const factor = calibrated()
         if (mode === 'actual' && !factor) mode = 'fit'
         const scale =
@@ -1240,9 +1221,9 @@
             ? (factor * screenWidthMM) / 50 / 768
             : mode === 'pixels'
               ? 2.5 / devicePixelRatio
-              : Math.min(688 / deviceW, (wrap.clientWidth - 12) / deviceW, room / deviceH)
-        box.style.width = deviceW * scale + 'px'
-        box.style.height = deviceH * scale + 'px'
+              : Math.min(width / deviceW, height / deviceH)
+        sim.style.setProperty('--width', deviceW * scale + 'px')
+        sim.style.setProperty('--height', deviceH * scale + 'px')
         $('#device').style.transform = 'scale(' + scale + ')'
         for (const b of document.querySelectorAll('#modes button')) {
           const match = b.dataset.action === mode
@@ -1640,9 +1621,12 @@
                 : s.jobs.some(openJob)
                   ? 'Waiting…'
                   : ''
-        activity.innerHTML = ico(pending() || s.newVersion ? 'revise' : 'activity', 24) + title
+        activity.title = title || 'Replies and revisions'
+        activity.setAttribute('aria-label', activity.title)
+        activity.innerHTML = title ? safe(title) : ico('activity')
         activity.classList.toggle('new', !!title)
-        $('#review').innerHTML = (later() ? 'Pending · ' : '') + 'Review ' + ico('down', 18)
+        $('#review').classList.toggle('new', !!later())
+        $('#review').title = later() ? 'Pending review' : 'Review ' + label(s.v)
         for (const a of ['pen', 'type', 'eraser', 'select']) {
           const b = $('[data-action="' + a + '"]')
           b.classList.toggle('selected', tool === a)
@@ -1654,7 +1638,10 @@
         $('[data-action=redo]').disabled = !redo.length
         $('[data-action=prev]').disabled = s.p === 0
         $('[data-action=next]').disabled = s.p === pages(s.v).length - 1
-        $('#pager').textContent = label(s.v)
+        $('#pager').title = 'Pages and drafts · ' + label(s.v)
+        $('#pager').setAttribute('aria-label', $('#pager').title)
+        $('#pageNumber span').textContent = s.p + 1 + '/' + pages(s.v).length
+        $('#jump').title = fields(s.v, s.p).title
       }
       function refresh() {
         draw(canvas, ink())
@@ -1945,9 +1932,8 @@
           pins()
         },
         focus: () => {
-          $('[data-action=focus]').textContent = $('#bar').classList.toggle('focus')
-            ? 'Show tools'
-            : 'Hide tools'
+          $('#restore').hidden = !$('#sim').classList.toggle('focus')
+          size()
         },
         early: (id) => {
           const n = s.notes.find((t) => t.id === id)
@@ -2081,6 +2067,7 @@
       $('#sim').addEventListener('click', (e) => {
         if (!editions.length) return
         const b = e.target.closest('button')
+        if (b?.closest('#settings')) $('#settings').hidePopover()
         if (b && !b.disabled) actions[b.dataset.action]?.(b.dataset.id)
         else if (e.target === veil) close()
       })
@@ -2089,6 +2076,7 @@
           !editions.length ||
           e.target === document.querySelector('#jump') ||
           $('#cal').open ||
+          $('#settings').matches(':popover-open') ||
           editor ||
           e.defaultPrevented ||
           e.composedPath().some((x) => x.id === 'review-layer') ||
