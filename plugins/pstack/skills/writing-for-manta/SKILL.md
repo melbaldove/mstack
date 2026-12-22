@@ -7,13 +7,14 @@ description: Use for any document intended for reading on a Supernote Manta. Cre
 
 Let the reader finish a page at fit-to-page size, put a pen beside the part that matters and pick up the argument after a break.
 
-Use [writing-for-understanding](../writing-for-understanding/SKILL.md) for the document. Add [writing-for-judgment](../writing-for-judgment/SKILL.md) when the reader faces a decision. Use [writing-for-aesthetics](../writing-for-aesthetics/SKILL.md) to compose the pages. Include its visual critique in the shared reader test on the printed proofs. The Manta is a reading destination. Formatting a report for it does not start a conversation, request approval or authorize an upload.
+Use [writing-for-understanding](../writing-for-understanding/SKILL.md) for the document. Add [writing-for-judgment](../writing-for-judgment/SKILL.md) when the reader faces a decision. Use [writing-for-aesthetics](../writing-for-aesthetics/SKILL.md) to compose the pages. Run the shared comprehension and decision review on the chosen document after printing. The Manta is a reading destination. Formatting a report for it does not start a conversation, request approval or authorize an upload.
 
 ## Compose for a page at a time
 
 Start with the reader's task. For a plan, show the behavior a reader will question. For example, put the disputed sentence, a handwritten correction and the resulting wording together. A research finding may need only a quotation, its source and the limit of what it shows. Let an essay read continuously. Never turn every page into the same form.
 
 - Break at a change of thought. Name the subject at a likely return point. Keep a claim with its evidence and a figure with its labels. When a comparison crosses a page turn, bring forward the one fact the reader needs to compare.
+- Even for a single diagram, render two different layouts of the first diagram on the full grayscale page. Keep the words and page size fixed. Have a separate Gemini 4 Neon reviewer [compare the proofs](../writing-for-aesthetics/SKILL.md#compare-and-refine) for visual hierarchy and legibility. Give the comprehension reader only the chosen version.
 - Let pictures carry spatial relationships and changes of state. Show the actual words and controls the reader must judge. Crop to the relevant detail and label illustrative mockups. Use a short caption for what the picture cannot establish. Cut duplicate narration.
 - Design illustrations in black, white and neutral grays from the first sketch. Use near-black text and distinct strokes on white. Make distinctions survive in monochrome with shape, wording or line style. Keep explanations on the page even when a link, motion study or live prototype is available.
 - Leave open space beside likely questions and between things someone might circle separately. A uniform strip of blank paper cannot rescue a crowded figure. Recompose, split or move detail before shrinking type.

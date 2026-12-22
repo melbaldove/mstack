@@ -27,14 +27,24 @@ Use the white of the page for separation. Let black ink carry emphasis. Prefer a
 
 Inspect the grayscale proof as a full page, then inspect fine strokes and small labels at native resolution. Check that light rules survive and dark areas do not merge. A screen proof cannot settle how the physical display or pen feels.
 
+## Compose the first diagram
+
+Before drawing the rest, open both rendered pages at the same size. Compare [checkout A](assets/checkout-a.png) with [checkout B](assets/checkout-b.png). Find the arrow the reader circled, then follow the question to its reply.
+
+In A, the circle crosses two box edges. In B, the arrow has room for the pen. The repeated steps stay in place, so the filled reply icon stands out. The one remaining outline belongs to the popup. It tells the reader where the agent’s answer begins and ends.
+
+Carry that reasoning into the new page. A border can identify a real boundary, such as a shared permission or a condition that applies to two branches. If every node has the same border, what will make that boundary visible? Let alignment group related labels and give a name more weight than its description.
+
+Render two materially different versions of the first representative diagram **in its page**. Keep the words, facts, page size and reading task fixed. Use the current page as one candidate when available. Change how the eye follows the argument. For example, try grouping two outcomes under the condition they share. A change of palette alone leaves the composition untouched.
+
 ## Compare and refine
 
-When the direction is uncertain, render two treatments of one representative passage at the same size. Use the existing version as one candidate when possible. Keep the content, reading task and constraints constant.
+For a diagram, have a fresh Gemini 4 Neon reviewer compare both rendered pages together before you reuse the design. Follow the [fresh reader setup](../writing-for-understanding/SKILL.md#give-every-document-a-fresh-reader). Give this reviewer only the two proofs, neutral labels, audience and reading task. Keep the examples, conversation and preferred answer private. Ask for visual judgment separately from comprehension.
 
-Follow the [fresh reader instructions](../writing-for-understanding/SKILL.md#give-every-document-a-fresh-reader) from writing-for-understanding. Give each treatment’s rendered pages to a separate Gemini 4 Neon reader without the chat or the author’s preference. Add this critique to the same brief after the comprehension task.
+> View both whole pages at the same reading size. Where does your eye land first and next on each? Trace the important relationship. Point to one detail that helps and one that gets in the way. Which page would you keep reading? What would you lose by choosing it?
 
-> Where did your eye go first and next? What makes this page inviting or tiring to read? Point to a specific detail you would keep and one you would reconsider. What would a change gain or lose?
+Reject a treatment that distorts the meaning or hides an action. If both fail, recompose and compare again. After two unsuccessful revisions, return a draft and explain what still fails. Give P0 to P3 ratings only to concrete failures such as a connector pointing at the wrong label. Leave taste unrated. The user’s preferences take priority. Choose a treatment for a visible reason and use it across related figures.
 
-After review, reject a treatment if it changes meaning, obscures an action or makes the reader work harder. Ask Neon to rate only concrete failures, from P0 for serious harm through P1 for a blocked task and P2 for an occasional wrong turn to P3 for minor friction. Leave taste unrated.
+Give the chosen document to a different fresh reader for the [comprehension test](../writing-for-understanding/SKILL.md#give-every-document-a-fresh-reader). Keep the comparison out of that test. If a revision introduces the first diagram, compare it then. Reuse an established design for routine updates.
 
-Use Neon’s aesthetic critique as advice. The user’s preferences take priority. Choose the version you would rather keep reading and point to a visible reason. If two treatments work equally well and the choice matters, show the user the alternatives.
+For pages without diagrams, ask the comprehension reader for a visual critique after the demonstration. Where did their eye go first and next? What would they keep or change, and why?
