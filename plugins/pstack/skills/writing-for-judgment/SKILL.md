@@ -5,13 +5,13 @@ description: Apply alongside writing-for-understanding when a proposal, plan, RF
 
 # Writing for judgment
 
-Use [writing-for-understanding](../writing-for-understanding/SKILL.md) as the base. If already active, continue its workflow once. Add the following to the document and its single reader test where relevant.
+Use [writing-for-understanding](../writing-for-understanding/SKILL.md) as the base. Add the following to the document and the same reader review where relevant. Follow the base skill's instructions for separate contexts.
 
 ## Make the decision visible
 
 - Say what the reader can decide, who owns the choice and what follows from it. Distinguish a request for feedback from permission to act. If the decision is already settled, state it and explain what is still open.
 - Separate observations, assumptions, proposals and prior decisions in the wording. Credit the reader's choices. Keep the author's recommendation identifiable.
-- For an assumption that could change the recommendation, give its basis. Label an illustrative value as such. Show where the choice would change, or explain what remains unknown if you cannot establish a threshold.
+- If a conclusion depends on an assumption, give its basis. Label an illustrative value as such. Show where the conclusion would change, or explain what remains unknown. Leave the choice open when the evidence cannot settle it.
 - Compare credible alternatives under the same constraints. Show the consequence that changes the choice, the strongest reason against the recommendation and what evidence would reverse it. Omit invented alternatives.
 - When an experiment can settle a disputed claim, run the smallest authorized comparison. Explain its limits. Route a value judgment to its owner with the trade-off made explicit.
 - Reserve direct questions for decisions or answers the reader owes. Write a test as a test. "Can you finish without retyping a comment?" sounds like a request. "The trial fails if you must retype even one comment" states the criterion.

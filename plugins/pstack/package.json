@@ -1,6 +1,6 @@
 {
   "name": "mstack",
-  "version": "0.9.1550019",
+  "version": "0.9.1550020",
   "private": true,
   "omp": {
     "extensions": ["./omp/index.mjs"]

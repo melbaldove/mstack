@@ -37,7 +37,7 @@ When you control the visual presentation, use [writing-for-aesthetics](../writin
 - Establish the situation before the example. Name what is under discussion and what the example illustrates. When the scenario changes, introduce the new one before its rules.
 - At a likely return point, give the smallest reminder that lets the reader continue. Open that section alone. Replace references like "that limit" with what the reader needs to recover.
 - Keep the premise that makes a conclusion follow. "A limit still allows a second charge" omits the failure. "If the first charge succeeds but its confirmation is lost, retrying can charge the buyer twice." Cut what the reader can safely supply.
-- When a conclusion depends on a calculation, show how the inputs lead to the result. Label units and distinguish measured inputs from assumptions. For a table that repeats one calculation, work through one row beside it, including any rounding that changes the answer.
+- When a conclusion depends on a calculation, show how the inputs lead to the result. Label units and distinguish measured inputs from assumptions. For a table that repeats one calculation, work through one row beside it. Compare unrounded values at a threshold. Explain any rounding the task requires, such as counting whole orders.
 - Inspect the rendered result at its intended reading size. Check labels, page breaks and the distance between a claim and its evidence.
 - Trace feedback to its cause. Check other passages and figures that rely on the same assumption. Preserve unrelated material. Keep changes to the underlying proposal separate from editorial fixes.
 
