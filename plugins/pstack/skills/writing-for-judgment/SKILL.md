@@ -11,7 +11,7 @@ Use [writing-for-understanding](../writing-for-understanding/SKILL.md) as the ba
 
 - Say what the reader can decide, who owns the choice and what follows from it. Distinguish a request for feedback from permission to act. If the decision is already settled, state it and explain what is still open.
 - Separate observations, assumptions, proposals and prior decisions in the wording. Credit the reader's choices. Keep the author's recommendation identifiable.
-- If a conclusion depends on an assumption, give its basis. Label an illustrative value as such. Show where the conclusion would change, or explain what remains unknown. Leave the choice open when the evidence cannot settle it.
+- If a conclusion depends on an assumption, give its basis. Label an illustrative value as such. Show how changing it affects the conclusion. State what the evidence still cannot tell you and leave the choice open when it cannot settle it.
 - Compare credible alternatives under the same constraints. Show the consequence that changes the choice, the strongest reason against the recommendation and what evidence would reverse it. Omit invented alternatives.
 - When an experiment can settle a disputed claim, run the smallest authorized comparison. Explain its limits. Route a value judgment to its owner with the trade-off made explicit.
 - Reserve direct questions for decisions or answers the reader owes. Write a test as a test. "Can you finish without retyping a comment?" sounds like a request. "The trial fails if you must retype even one comment" states the criterion.

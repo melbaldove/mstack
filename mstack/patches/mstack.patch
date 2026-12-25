@@ -1,5 +1,5 @@
 diff --git a/.claude-plugin/marketplace.json b/.claude-plugin/marketplace.json
-index a7cf70a..ac5ca38 100644
+index 2f7c586..bfd1b86 100644
 --- a/.claude-plugin/marketplace.json
 +++ b/.claude-plugin/marketplace.json
 @@ -4,7 +4,7 @@
@@ -127,7 +127,7 @@ index 0000000..83af64f
 +
 +Invoke the `test-audit` skill and follow it. Resolve Claude tool names, Claude model names, and Claude built-in skills through `melbs-mode/references/codex-tools.md`, including its Per-skill notes.
 diff --git a/plugins/pstack/.muse-plugin/plugin.json b/plugins/pstack/.muse-plugin/plugin.json
-index f11c9d5..a3bb42f 100644
+index 389d9db..2df636b 100644
 --- a/plugins/pstack/.muse-plugin/plugin.json
 +++ b/plugins/pstack/.muse-plugin/plugin.json
 @@ -40,11 +40,21 @@
@@ -6694,7 +6694,7 @@ HcmV?d00001
 
 diff --git a/plugins/pstack/skills/writing-for-judgment/SKILL.md b/plugins/pstack/skills/writing-for-judgment/SKILL.md
 new file mode 100644
-index 0000000..1ba072d
+index 0000000..6d130a5
 --- /dev/null
 +++ b/plugins/pstack/skills/writing-for-judgment/SKILL.md
 @@ -0,0 +1,25 @@
@@ -6711,7 +6711,7 @@ index 0000000..1ba072d
 +
 +- Say what the reader can decide, who owns the choice and what follows from it. Distinguish a request for feedback from permission to act. If the decision is already settled, state it and explain what is still open.
 +- Separate observations, assumptions, proposals and prior decisions in the wording. Credit the reader's choices. Keep the author's recommendation identifiable.
-+- If a conclusion depends on an assumption, give its basis. Label an illustrative value as such. Show where the conclusion would change, or explain what remains unknown. Leave the choice open when the evidence cannot settle it.
++- If a conclusion depends on an assumption, give its basis. Label an illustrative value as such. Show how changing it affects the conclusion. State what the evidence still cannot tell you and leave the choice open when it cannot settle it.
 +- Compare credible alternatives under the same constraints. Show the consequence that changes the choice, the strongest reason against the recommendation and what evidence would reverse it. Omit invented alternatives.
 +- When an experiment can settle a disputed claim, run the smallest authorized comparison. Explain its limits. Route a value judgment to its owner with the trade-off made explicit.
 +- Reserve direct questions for decisions or answers the reader owes. Write a test as a test. "Can you finish without retyping a comment?" sounds like a request. "The trial fails if you must retype even one comment" states the criterion.
@@ -6943,7 +6943,7 @@ index 0000000..1562dff
 +    render(args.html.resolve())
 diff --git a/plugins/pstack/skills/writing-for-understanding/SKILL.md b/plugins/pstack/skills/writing-for-understanding/SKILL.md
 new file mode 100644
-index 0000000..bf7a6e8
+index 0000000..0ad7901
 --- /dev/null
 +++ b/plugins/pstack/skills/writing-for-understanding/SKILL.md
 @@ -0,0 +1,90 @@
@@ -6986,7 +6986,7 @@ index 0000000..bf7a6e8
 +- Establish the situation before the example. Name what is under discussion and what the example illustrates. When the scenario changes, introduce the new one before its rules.
 +- At a likely return point, give the smallest reminder that lets the reader continue. Open that section alone. Replace references like "that limit" with what the reader needs to recover.
 +- Keep the premise that makes a conclusion follow. "A limit still allows a second charge" omits the failure. "If the first charge succeeds but its confirmation is lost, retrying can charge the buyer twice." Cut what the reader can safely supply.
-+- When a conclusion depends on a calculation, show how the inputs lead to the result. Label units and distinguish measured inputs from assumptions. For a table that repeats one calculation, work through one row beside it. Compare unrounded values at a threshold. Explain any rounding the task requires, such as counting whole orders.
++- When a conclusion depends on a calculation, show how the inputs lead to the result. Label units and distinguish measured inputs from assumptions. For a table that repeats one calculation, work through one row beside it. Keep the exact cutoff visible when rounding could change the conclusion. Mark approximations and explain any rounding the task requires, such as counting whole orders.
 +- Inspect the rendered result at its intended reading size. Check labels, page breaks and the distance between a claim and its evidence.
 +- Trace feedback to its cause. Check other passages and figures that rely on the same assumption. Preserve unrelated material. Keep changes to the underlying proposal separate from editorial fixes.
 +
