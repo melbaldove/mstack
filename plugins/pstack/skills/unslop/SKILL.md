@@ -40,9 +40,9 @@ Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
 28. One idea per sentence. Split a sentence the reader has to reread.
 29. Active voice. Name the actor unless it is unknown or doesn't matter.
 30. Cut adverbs or use a stronger verb. Give the number.
-31. Use the plain word: "use", not "utilize" or "leverage".
+31. Prefer the plainer word when it means the same thing. Keep established terms and conventional notation that make an idea precise or easy to recognize.
 32. No metaphor, aphorism, personified code, or figurative verb where a literal phrase exists.
-33. Write whole sentences with their articles and verbs. Spell out arrows and abbreviations.
+33. Write whole sentences with their articles and verbs. Expand unfamiliar abbreviations on first use. Use standard symbols in measurements and calculations.
 34. Say the point in plain words. If nothing is left, the sentence had nothing to say. Cut it, or work out the idea first.
-35. Treat a complicated sentence or an unusual word as a defect, unless you chose it for an effect that you can name.
+35. Simplify the sentence around a difficult idea. If a term is new to the reader, name it and explain it once. Keep using that name.
 36. Write for a reader in another country or another decade. Leave out idiom, slang, and any reference that depends on today's culture.
