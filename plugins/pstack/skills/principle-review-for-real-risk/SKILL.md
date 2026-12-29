@@ -21,14 +21,23 @@ Leave out:
 
 ## Prove it
 
-Trace each finding end to end, or run it: a failing test, a repro script, or command output that shows the wrong behavior. Do not report a finding that depends on code you can read but did not. When you cannot prove a finding and it would be severe, report it once as unproven and say what would settle it.
+Trace each finding end to end, or run it: a failing test, a repro script, or command output that shows the wrong behavior. Do not report a finding that depends on code you can read but did not. When you cannot prove a finding and it would be severe, mark it unproven and say what evidence would settle it. Keep it open until then.
 
 Rank the findings by what they would cost in production and lead with the worst. State each one's severity honestly. A long list usually means the bar slipped. No findings is a valid result.
+
+## Carry findings across rounds
+
+The lead keeps one durable review record per PR or branch outside the tracked tree. Use the shared Git directory under `reviews/` or an existing private task record. Read it before each round and after a handoff or context reset. Update it after each review and fix. Give the next reviewer every open item and the evidence so far.
+
+- Record the source, trigger, wrong outcome, priority, evidence and status of every finding. Split any exception to a fix into a separate unresolved item. If cleanup handles a timeout, for example, check what happens when the worker exits before cleanup runs.
+- Judge impact independently of the original rating. Credible permanent data loss is P0 even when rare. Keep uncertainty about the evidence separate from severity.
+- Start each item as **unresolved**. Mark it **fixed** with the commit and a regression check that failed before and passed after. Mark it **disproven** with a trace or run that rules out the trigger or outcome. Mark it **deferred** with the reason and who accepted the risk. Deferral of a P0 or P1 requires the user's explicit decision.
+- Before recommending a merge, reconcile the record against the current head. Report outstanding risks worst first. An unresolved P0 or P1 blocks the recommendation, even when the latest reviewer found nothing new.
 
 ## Acting on findings
 
 - Fix a finding that clears the bar. For one that does not, reply with the reason, in one line, and leave the code alone.
 - A fix gets at most one regression test, per **principle-earn-each-test**.
-- Review each later round against the fix's diff only. A finding that the first round could have raised and did not is not a reason for another round.
+- Look for new risks only in the fix's diff on later rounds. Recheck open findings end to end, including unchanged callers, retries and recovery where relevant.
 - The diff-only rule is for code. A design or a document rests on a premise that no fix's diff contains, so test the premise before the first fix round: run a spike, or give one round to arguing for a simpler design.
-- Stop when a round finds no new real risk. After two rounds of fixes, when a blocking finding remains, stop and report it with its evidence, and let the human choose another round, a narrower change, or to drop it.
+- Stop looking for new risks when a round finds none. Silence in a later round leaves earlier items open. After two rounds of fixes, when a blocking finding remains, stop and report it with its evidence, and let the human choose another round, a narrower change, or to drop it.
