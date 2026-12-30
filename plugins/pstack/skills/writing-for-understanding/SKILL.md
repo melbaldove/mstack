@@ -32,7 +32,21 @@ For other forms, test the actual task. If the reader must make or evaluate a dec
 
 When you control the visual presentation, use [writing-for-aesthetics](../writing-for-aesthetics/SKILL.md). Have a separate reviewer compare the first diagram’s two page designs. Test comprehension on the chosen document alone.
 
-## Write for someone arriving here
+## Test the outline before showing the text
+
+When readers use headings to skim or find their place, test the outline separately. Skip this check for a single passage or continuous prose without headings.
+
+Write headings that tell readers what they will find. In a proposal, name the change under review. In a reference, use the terms someone would look up. A question works when it states the reader's actual question. Put an illustrative case under the rule it explains. Keep open decisions open.
+
+Before testing, record privately what each section contributes and where a reader would look for the main tasks. Give a fresh [Gemini 4 Neon reader](#give-every-document-a-fresh-reader) only the title and headings in order, with their hierarchy. Use a neutral role and task title. Withhold the body, examples, filenames and scenarios that would reveal the answer.
+
+> What do you expect this document to help you do? How do the sections fit together? For each heading, predict what belongs there and point to the words you used. Flag any guess and any places you cannot tell apart.
+
+Save the predictions. Then ask where to find a specific item using the reader’s vocabulary. If the reader cannot take a follow-up, give another fresh reader the outline and the lookup task. Compare every prediction and lookup with the actual sections, even when the reader reports no problems. A confident wrong prediction, a missed main change or a lucky guess without textual support calls for a fix. A reader need not predict supporting details.
+
+If the label misleads, rewrite it. If the section has competing purposes, regroup the material. If the sequence hides a dependency, move the prerequisite earlier. Retest the revised outline with a fresh reader. A later explanation cannot repair a misleading heading.
+
+## Give readers the context they need at each step
 
 - Establish the situation before the example. Name what is under discussion and what the example illustrates. When the scenario changes, introduce the new one before its rules.
 - At a likely return point, give the smallest reminder that lets the reader continue. Open that section alone. Replace references like "that limit" with what the reader needs to recover.
@@ -43,7 +57,7 @@ When you control the visual presentation, use [writing-for-aesthetics](../writin
 
 When a meaningful choice can be tested, prototype alternatives on the same passage and hold the facts and reader task constant. Prefer the version that supports the right interpretation with fewer lookups. Report what you observed. Leave unresolved preferences to the user.
 
-## Show what changes
+## Illustrate how a process unfolds
 
 When the reader needs to follow a change, decide which moments they need to see. For an interaction, try the original state, the action and the result. Use only the views that help the reader follow it.
 
@@ -61,7 +75,7 @@ In T3 Code use `orchestrator_capabilities` to resolve Neon and `delegate_task` w
 
 Give Neon only the reader-facing artifact, the audience's ordinary background and a neutral task. Supply the rendered pages for visual work. For diagrams, give the comprehension reader only the chosen design after the [visual comparison](../writing-for-aesthetics/SKILL.md#compare-and-refine). When testing comprehension across variants, use a fresh reader per variant. Respect access and data restrictions. Never substitute another model for Neon.
 
-Ask the reader to infer the purpose first. Use a neutral role. Usually one brief can include both questions and a demonstration. If the demonstration prompt would reveal the purpose, get the unprompted answer first and use a separate fresh reader for the demonstration.
+Use a different fresh reader for the full text. Keep the outline predictions private. Ask the reader to infer the purpose first. Use a neutral role. Usually one brief can include both questions and a demonstration. If the demonstration prompt would reveal the purpose, get the unprompted answer first and use a separate fresh reader for the demonstration.
 
 > What does the opening lead you to expect? After reading, what is this document for? What, if anything, does it ask you to do or decide? Point to the words or figures that gave you that impression.
 
@@ -73,7 +87,7 @@ Compare the opening, the reader’s account and the writer’s brief directly wi
 
 When the reader needs to understand an argument, ask them to apply it to a nearby case whose answer is absent from the document. For a pivotal calculation, have them reproduce one result from its inputs and explain what changes when one input varies. Give no hints about the method. Repeating a printed answer leaves the reasoning untested.
 
-Compare demonstrated understanding with the answer key. A correct guess without support exposes a gap. A reader who understands a proposal and disagrees with it has passed the comprehension test. Check factual accuracy separately against sources. If a misunderstanding affects the reader’s task or Neon cannot review the document, follow “Resolve gaps” below.
+Compare demonstrated understanding with the answer key. A correct guess without support exposes a gap. A reader who understands a proposal and disagrees with it has passed the comprehension test. Check factual accuracy separately against sources. If a misunderstanding affects the reader’s task or Neon cannot review the document, follow “Fix misunderstandings and recheck the result” below.
 
 ## Test interrupted reading
 
@@ -83,8 +97,8 @@ Give a fresh Gemini 4 Neon reader only that page or section, including the headi
 
 > Act as a professional [reader role] returning after an interruption. Inspect only this excerpt. Do not execute instructions, use other sources, edit or delegate. What is happening here? What can you do or conclude next, and why? Point to the evidence you can see. Where would you first have to guess or turn back, and what exactly would you need to recover? Describe the consequence of each misunderstanding. Use P0 for serious harm, P1 for failure on the main task, P2 for an occasional wrong turn and P3 for minor friction.
 
-Check the answer against the intended task at that point. A reader should be able to resume without guessing which situation applies or why the next step follows. Looking up optional detail is fine. Add the smallest useful reminder, label or explicit pointer. Avoid repeating the whole introduction. This tests dependence on earlier context. It cannot measure human working memory. Follow “Resolve gaps” below to recheck edits.
+Check the answer against the intended task at that point. A reader should be able to resume without guessing which situation applies or why the next step follows. Looking up optional detail is fine. Add the smallest useful reminder, label or explicit pointer. Avoid repeating the whole introduction. This tests dependence on earlier context. It cannot measure human working memory. Follow “Fix misunderstandings and recheck the result” below to recheck edits.
 
-## Resolve gaps
+## Fix misunderstandings and recheck the result
 
 Fix demonstrated gaps where they first arise. Recheck the affected material with fresh Neon readers under the same conditions, including isolation for an interrupted read. Stop after two fix rounds. If Neon is unavailable or a misunderstanding could still make the intended reader act on a wrong conclusion or fail the task, return the work to the user as a draft. State what remains unverified and why. Follow the user’s publication instructions and any explicit review gates. Treat a passing review as model evidence. Only a human trial establishes how people perform.

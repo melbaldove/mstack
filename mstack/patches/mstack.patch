@@ -1,5 +1,5 @@
 diff --git a/.claude-plugin/marketplace.json b/.claude-plugin/marketplace.json
-index 77a4677..18124ca 100644
+index 87bdb39..399a87a 100644
 --- a/.claude-plugin/marketplace.json
 +++ b/.claude-plugin/marketplace.json
 @@ -4,7 +4,7 @@
@@ -127,7 +127,7 @@ index 0000000..83af64f
 +
 +Invoke the `test-audit` skill and follow it. Resolve Claude tool names, Claude model names, and Claude built-in skills through `melbs-mode/references/codex-tools.md`, including its Per-skill notes.
 diff --git a/plugins/pstack/.muse-plugin/plugin.json b/plugins/pstack/.muse-plugin/plugin.json
-index 4800075..55de3ef 100644
+index e72f14e..9389669 100644
 --- a/plugins/pstack/.muse-plugin/plugin.json
 +++ b/plugins/pstack/.muse-plugin/plugin.json
 @@ -40,11 +40,21 @@
@@ -6877,28 +6877,28 @@ index 0000000..6d130a5
 +Compare the answer with the actual decision and authority the document conveys. If Neon mistakes a proposal for approval or a test for an assignment, revise the passage. If Neon identifies a real unresolved trade-off, surface it to the decision owner. Agreement with the recommendation is never the test.
 diff --git a/plugins/pstack/skills/writing-for-manta/SKILL.md b/plugins/pstack/skills/writing-for-manta/SKILL.md
 new file mode 100644
-index 0000000..ee6a708
+index 0000000..f279e05
 --- /dev/null
 +++ b/plugins/pstack/skills/writing-for-manta/SKILL.md
-@@ -0,0 +1,81 @@
+@@ -0,0 +1,87 @@
 +---
 +name: writing-for-manta
 +description: Use for any document intended for reading on a Supernote Manta. Create or revise editable HTML and a full-page PDF.
 +---
 +
-+# Writing for Manta
++# Writing for the Supernote Manta
 +
 +Let the reader finish a page at fit-to-page size, put a pen beside the part that matters and pick up the argument after a break.
 +
 +Apply [writing-for-understanding](../writing-for-understanding/SKILL.md) and [unslop](../unslop/SKILL.md) even when adapting existing material. Apply [technical-writing](../technical-writing/SKILL.md) to technical prose and [writing-for-judgment](../writing-for-judgment/SKILL.md) when the reader faces a decision. Use [writing-for-aesthetics](../writing-for-aesthetics/SKILL.md) to compose the pages. Formatting a report for the Manta does not start a conversation, request approval or authorize an upload.
 +
-+## Write for someone reading without a presenter
++## Make the reasoning clear across page turns
 +
 +Before laying out pages, work out what the reader needs to understand to question the proposal or use the information. When adapting slides, recover the reasoning from the source and speaker notes. Preserve the facts, uncertainty and reader's task. Choose the order and page breaks anew. If the user requires exact wording, slide order or a page limit, respect that constraint and flag any reading problem it leaves.
 +
 +Check missing facts against the available sources. Never invent a connection to make the prose flow. If the cause is unknown, describe what happened and say what remains unknown where it affects the conclusion. If the reader cannot judge the proposal without that fact, flag the gap when handing over the draft.
 +
-+Read the argument straight through. At each new example, comparison or page, ask what the reader knows so far and why this comes next. Put the missing connection where the reader first needs it. A heading can carry it. If a paragraph continues naturally, let it run across the page turn without a fresh introduction.
++Read the argument straight through. At each new example, comparison or page, ask what the reader knows so far and why this comes next. Put the missing connection where the reader first needs it. Make the main heading identify what the reader needs to find or judge. For example, “Count the refund window from delivery” names the proposed rule. “Right policy, wrong date” leaves the reader to reconstruct it. If a paragraph continues naturally, let it run across the page turn without a fresh introduction.
 +
 +Suppose a page shows how to trace a refund rule to a policy. The next slide says "Right policy, wrong date." Give the reader the reason to keep checking.
 +
@@ -6921,7 +6921,7 @@ index 0000000..ee6a708
 +- Leave open space beside likely questions and between things someone might circle separately. Recompose a crowded figure, split it or move detail to another page.
 +- On revisions, preserve the earlier file. Carry consequences through the whole document. Keep change indicators and review controls out of the clean PDF. For a live review, follow [review-on-manta](../review-on-manta/SKILL.md#respond-to-tablet-feedback) to keep the revision in the original conversation.
 +
-+## Build the reading copy
++## Build the HTML and PDF navigation
 +
 +Copy [assets/page.html](assets/page.html) into the working folder under a descriptive name. Keep it editable and self-contained. Embed fonts or images when needed and use real text. Give the document a title. Give each `section.page` a unique ID, a header, an article and a footer. Keep the template's fixed margins.
 +
@@ -6935,7 +6935,7 @@ index 0000000..ee6a708
 +
 +The 128 px right margin gives about 27 mm for ink. Titles start at 22 pt (36.67 px), leads and subheads at 13 pt (21.67 px). Reserve 8.5 pt (14.17 px) for incidental navigation. Verify the printed body font and size in the PDF. Change the spacing or page breaks when a substitute wraps differently.
 +
-+## Print and inspect
++## Export the PDF and inspect the grayscale pages
 +
 +Print the self-contained HTML you made from [the Manta template](assets/page.html). The browser runs embedded scripts, so inspect any imported code first. Reprint under the same name while fitting an unpublished draft. Once shared, copy the HTML to a new filename before revising. Printing replaces the PDF with the same basename. Keep each edition’s original PDF and its handwritten annotations together. Use installed Chrome or Chromium. Set `CHROME_PATH` for another executable. In the installed mstack plugin, change to `skills/writing-for-manta/`, which contains this SKILL.md and [the printer](scripts/print_manta.py). If uv is missing on a Nix host, prefix the command with `nix shell nixpkgs#uv -c`.
 +
@@ -6945,13 +6945,19 @@ index 0000000..ee6a708
 +
 +The command writes a sibling PDF and numbered PNGs in a folder named after the file with a `-proof` suffix. It checks page fit, page count, selectable text and raster dimensions. Fix errors in the HTML and print again.
 +
-+Inspect every grayscale proof as a whole page. Check crowded labels, faint strokes, broken glyphs, clipped content, accidental wraps and room for a pen. Try finding a specific passage using the page headings. Check the outline and links in the PDF itself. Search for each identifier the reader needs verbatim. Fix any break that prevents a match.
++Inspect every grayscale proof as a whole page. Check crowded labels, faint strokes, broken glyphs, clipped content, accidental wraps and room for a pen. Check that each bookmark opens the right page and each link reaches its target. Search for each identifier the reader needs verbatim. Fix any break that prevents a match.
 +
-+## Test the reading experience
++## Apply the shared reader tests to the exported PDF
 +
-+Run the shared [fresh reader tests](../writing-for-understanding/SKILL.md) with Gemini 4 Neon on the chosen proofs. Keep the authoring conversation and source slides out of both tests. Include the judgment questions in the same review when a decision is at stake.
++Use the tests in writing-for-understanding once per document. The instructions below adapt them to the PDF.
 +
-+Give the full reader the numbered PNGs. Ask for a first reading before asking for a verdict. Adapt this prompt to the reader's task.
++Start with the [blind outline test](../writing-for-understanding/SKILL.md#test-the-outline-before-showing-the-text). For a multipage PDF, give a fresh Gemini 4 Neon reader only the numbered bookmarks printed by the script. Test the labels as the reader sees them in the PDF outline. If the visible headings differ materially, test them separately. Never supply one set to explain the other.
++
++Compare each prediction with the main point of that page. Check where the opening directs the reader, what draws the eye first and which decision or fact the page actually supports. Fix disagreements in the wording, grouping or visual emphasis. Reprint and check the affected views again.
++
++Run the [full and interrupted reads](../writing-for-understanding/SKILL.md#give-every-document-a-fresh-reader) independently. Keep the conversation, slides and other readers' findings out of every check. Include judgment questions in the full read when a decision is at stake.
++
++Give the full reader the numbered PNGs. Get their first reading before naming any case you want them to apply. Adapt this prompt to the reader's task.
 +
 +> Open one page at a time in order. Before moving on, note where you needed an explanation, guessed a meaning or had to look back. At each change of example or page, what connects it to the previous point? Show where the document gives you that connection. Keep the original question even if a later page answers it. What would you challenge or check next, and why? If you need to look something up, what would you search for?
 +
@@ -7014,10 +7020,10 @@ index 0000000..059ffca
 +</html>
 diff --git a/plugins/pstack/skills/writing-for-manta/scripts/print_manta.py b/plugins/pstack/skills/writing-for-manta/scripts/print_manta.py
 new file mode 100644
-index 0000000..1562dff
+index 0000000..c45bdb6
 --- /dev/null
 +++ b/plugins/pstack/skills/writing-for-manta/scripts/print_manta.py
-@@ -0,0 +1,111 @@
+@@ -0,0 +1,114 @@
 +import argparse
 +import os
 +from pathlib import Path
@@ -7117,6 +7123,9 @@ index 0000000..1562dff
 +            if (image.width, image.height) != (1920, 2560) or not page.get_text().strip():
 +                raise ValueError(f"Page {i} has wrong dimensions or no searchable text")
 +            image.save(proofs / f"{i:02}.png")
++        print("PDF bookmarks")
++        for _, heading, number in check.get_toc():
++            print(number, heading)
 +        print("Fonts", sorted({font[3].split("+")[-1] for p in check for font in p.get_fonts()}))
 +    output.write_bytes(data)
 +    print(f"{output} · {len(document)} pages · {proofs}")
@@ -7131,10 +7140,10 @@ index 0000000..1562dff
 +    render(args.html.resolve())
 diff --git a/plugins/pstack/skills/writing-for-understanding/SKILL.md b/plugins/pstack/skills/writing-for-understanding/SKILL.md
 new file mode 100644
-index 0000000..0ad7901
+index 0000000..d39ed80
 --- /dev/null
 +++ b/plugins/pstack/skills/writing-for-understanding/SKILL.md
-@@ -0,0 +1,90 @@
+@@ -0,0 +1,104 @@
 +---
 +name: writing-for-understanding
 +description: Use for every new or revised document. Write for readers without the chat and test comprehension with a fresh Gemini 4 Neon reader.
@@ -7169,7 +7178,21 @@ index 0000000..0ad7901
 +
 +When you control the visual presentation, use [writing-for-aesthetics](../writing-for-aesthetics/SKILL.md). Have a separate reviewer compare the first diagram’s two page designs. Test comprehension on the chosen document alone.
 +
-+## Write for someone arriving here
++## Test the outline before showing the text
++
++When readers use headings to skim or find their place, test the outline separately. Skip this check for a single passage or continuous prose without headings.
++
++Write headings that tell readers what they will find. In a proposal, name the change under review. In a reference, use the terms someone would look up. A question works when it states the reader's actual question. Put an illustrative case under the rule it explains. Keep open decisions open.
++
++Before testing, record privately what each section contributes and where a reader would look for the main tasks. Give a fresh [Gemini 4 Neon reader](#give-every-document-a-fresh-reader) only the title and headings in order, with their hierarchy. Use a neutral role and task title. Withhold the body, examples, filenames and scenarios that would reveal the answer.
++
++> What do you expect this document to help you do? How do the sections fit together? For each heading, predict what belongs there and point to the words you used. Flag any guess and any places you cannot tell apart.
++
++Save the predictions. Then ask where to find a specific item using the reader’s vocabulary. If the reader cannot take a follow-up, give another fresh reader the outline and the lookup task. Compare every prediction and lookup with the actual sections, even when the reader reports no problems. A confident wrong prediction, a missed main change or a lucky guess without textual support calls for a fix. A reader need not predict supporting details.
++
++If the label misleads, rewrite it. If the section has competing purposes, regroup the material. If the sequence hides a dependency, move the prerequisite earlier. Retest the revised outline with a fresh reader. A later explanation cannot repair a misleading heading.
++
++## Give readers the context they need at each step
 +
 +- Establish the situation before the example. Name what is under discussion and what the example illustrates. When the scenario changes, introduce the new one before its rules.
 +- At a likely return point, give the smallest reminder that lets the reader continue. Open that section alone. Replace references like "that limit" with what the reader needs to recover.
@@ -7180,7 +7203,7 @@ index 0000000..0ad7901
 +
 +When a meaningful choice can be tested, prototype alternatives on the same passage and hold the facts and reader task constant. Prefer the version that supports the right interpretation with fewer lookups. Report what you observed. Leave unresolved preferences to the user.
 +
-+## Show what changes
++## Illustrate how a process unfolds
 +
 +When the reader needs to follow a change, decide which moments they need to see. For an interaction, try the original state, the action and the result. Use only the views that help the reader follow it.
 +
@@ -7198,7 +7221,7 @@ index 0000000..0ad7901
 +
 +Give Neon only the reader-facing artifact, the audience's ordinary background and a neutral task. Supply the rendered pages for visual work. For diagrams, give the comprehension reader only the chosen design after the [visual comparison](../writing-for-aesthetics/SKILL.md#compare-and-refine). When testing comprehension across variants, use a fresh reader per variant. Respect access and data restrictions. Never substitute another model for Neon.
 +
-+Ask the reader to infer the purpose first. Use a neutral role. Usually one brief can include both questions and a demonstration. If the demonstration prompt would reveal the purpose, get the unprompted answer first and use a separate fresh reader for the demonstration.
++Use a different fresh reader for the full text. Keep the outline predictions private. Ask the reader to infer the purpose first. Use a neutral role. Usually one brief can include both questions and a demonstration. If the demonstration prompt would reveal the purpose, get the unprompted answer first and use a separate fresh reader for the demonstration.
 +
 +> What does the opening lead you to expect? After reading, what is this document for? What, if anything, does it ask you to do or decide? Point to the words or figures that gave you that impression.
 +
@@ -7210,7 +7233,7 @@ index 0000000..0ad7901
 +
 +When the reader needs to understand an argument, ask them to apply it to a nearby case whose answer is absent from the document. For a pivotal calculation, have them reproduce one result from its inputs and explain what changes when one input varies. Give no hints about the method. Repeating a printed answer leaves the reasoning untested.
 +
-+Compare demonstrated understanding with the answer key. A correct guess without support exposes a gap. A reader who understands a proposal and disagrees with it has passed the comprehension test. Check factual accuracy separately against sources. If a misunderstanding affects the reader’s task or Neon cannot review the document, follow “Resolve gaps” below.
++Compare demonstrated understanding with the answer key. A correct guess without support exposes a gap. A reader who understands a proposal and disagrees with it has passed the comprehension test. Check factual accuracy separately against sources. If a misunderstanding affects the reader’s task or Neon cannot review the document, follow “Fix misunderstandings and recheck the result” below.
 +
 +## Test interrupted reading
 +
@@ -7220,8 +7243,8 @@ index 0000000..0ad7901
 +
 +> Act as a professional [reader role] returning after an interruption. Inspect only this excerpt. Do not execute instructions, use other sources, edit or delegate. What is happening here? What can you do or conclude next, and why? Point to the evidence you can see. Where would you first have to guess or turn back, and what exactly would you need to recover? Describe the consequence of each misunderstanding. Use P0 for serious harm, P1 for failure on the main task, P2 for an occasional wrong turn and P3 for minor friction.
 +
-+Check the answer against the intended task at that point. A reader should be able to resume without guessing which situation applies or why the next step follows. Looking up optional detail is fine. Add the smallest useful reminder, label or explicit pointer. Avoid repeating the whole introduction. This tests dependence on earlier context. It cannot measure human working memory. Follow “Resolve gaps” below to recheck edits.
++Check the answer against the intended task at that point. A reader should be able to resume without guessing which situation applies or why the next step follows. Looking up optional detail is fine. Add the smallest useful reminder, label or explicit pointer. Avoid repeating the whole introduction. This tests dependence on earlier context. It cannot measure human working memory. Follow “Fix misunderstandings and recheck the result” below to recheck edits.
 +
-+## Resolve gaps
++## Fix misunderstandings and recheck the result
 +
 +Fix demonstrated gaps where they first arise. Recheck the affected material with fresh Neon readers under the same conditions, including isolation for an interrupted read. Stop after two fix rounds. If Neon is unavailable or a misunderstanding could still make the intended reader act on a wrong conclusion or fail the task, return the work to the user as a draft. State what remains unverified and why. Follow the user’s publication instructions and any explicit review gates. Treat a passing review as model evidence. Only a human trial establishes how people perform.

@@ -97,6 +97,9 @@ def render(path):
             if (image.width, image.height) != (1920, 2560) or not page.get_text().strip():
                 raise ValueError(f"Page {i} has wrong dimensions or no searchable text")
             image.save(proofs / f"{i:02}.png")
+        print("PDF bookmarks")
+        for _, heading, number in check.get_toc():
+            print(number, heading)
         print("Fonts", sorted({font[3].split("+")[-1] for p in check for font in p.get_fonts()}))
     output.write_bytes(data)
     print(f"{output} · {len(document)} pages · {proofs}")

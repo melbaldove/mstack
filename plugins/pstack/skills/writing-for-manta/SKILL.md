@@ -3,19 +3,19 @@ name: writing-for-manta
 description: Use for any document intended for reading on a Supernote Manta. Create or revise editable HTML and a full-page PDF.
 ---
 
-# Writing for Manta
+# Writing for the Supernote Manta
 
 Let the reader finish a page at fit-to-page size, put a pen beside the part that matters and pick up the argument after a break.
 
 Apply [writing-for-understanding](../writing-for-understanding/SKILL.md) and [unslop](../unslop/SKILL.md) even when adapting existing material. Apply [technical-writing](../technical-writing/SKILL.md) to technical prose and [writing-for-judgment](../writing-for-judgment/SKILL.md) when the reader faces a decision. Use [writing-for-aesthetics](../writing-for-aesthetics/SKILL.md) to compose the pages. Formatting a report for the Manta does not start a conversation, request approval or authorize an upload.
 
-## Write for someone reading without a presenter
+## Make the reasoning clear across page turns
 
 Before laying out pages, work out what the reader needs to understand to question the proposal or use the information. When adapting slides, recover the reasoning from the source and speaker notes. Preserve the facts, uncertainty and reader's task. Choose the order and page breaks anew. If the user requires exact wording, slide order or a page limit, respect that constraint and flag any reading problem it leaves.
 
 Check missing facts against the available sources. Never invent a connection to make the prose flow. If the cause is unknown, describe what happened and say what remains unknown where it affects the conclusion. If the reader cannot judge the proposal without that fact, flag the gap when handing over the draft.
 
-Read the argument straight through. At each new example, comparison or page, ask what the reader knows so far and why this comes next. Put the missing connection where the reader first needs it. A heading can carry it. If a paragraph continues naturally, let it run across the page turn without a fresh introduction.
+Read the argument straight through. At each new example, comparison or page, ask what the reader knows so far and why this comes next. Put the missing connection where the reader first needs it. Make the main heading identify what the reader needs to find or judge. For example, “Count the refund window from delivery” names the proposed rule. “Right policy, wrong date” leaves the reader to reconstruct it. If a paragraph continues naturally, let it run across the page turn without a fresh introduction.
 
 Suppose a page shows how to trace a refund rule to a policy. The next slide says "Right policy, wrong date." Give the reader the reason to keep checking.
 
@@ -38,7 +38,7 @@ Start with the reader's task. For a plan, show the behavior a reader will questi
 - Leave open space beside likely questions and between things someone might circle separately. Recompose a crowded figure, split it or move detail to another page.
 - On revisions, preserve the earlier file. Carry consequences through the whole document. Keep change indicators and review controls out of the clean PDF. For a live review, follow [review-on-manta](../review-on-manta/SKILL.md#respond-to-tablet-feedback) to keep the revision in the original conversation.
 
-## Build the reading copy
+## Build the HTML and PDF navigation
 
 Copy [assets/page.html](assets/page.html) into the working folder under a descriptive name. Keep it editable and self-contained. Embed fonts or images when needed and use real text. Give the document a title. Give each `section.page` a unique ID, a header, an article and a footer. Keep the template's fixed margins.
 
@@ -52,7 +52,7 @@ Keep body text at **11.5 pt or larger in the final PDF**, even under a hard page
 
 The 128 px right margin gives about 27 mm for ink. Titles start at 22 pt (36.67 px), leads and subheads at 13 pt (21.67 px). Reserve 8.5 pt (14.17 px) for incidental navigation. Verify the printed body font and size in the PDF. Change the spacing or page breaks when a substitute wraps differently.
 
-## Print and inspect
+## Export the PDF and inspect the grayscale pages
 
 Print the self-contained HTML you made from [the Manta template](assets/page.html). The browser runs embedded scripts, so inspect any imported code first. Reprint under the same name while fitting an unpublished draft. Once shared, copy the HTML to a new filename before revising. Printing replaces the PDF with the same basename. Keep each edition’s original PDF and its handwritten annotations together. Use installed Chrome or Chromium. Set `CHROME_PATH` for another executable. In the installed mstack plugin, change to `skills/writing-for-manta/`, which contains this SKILL.md and [the printer](scripts/print_manta.py). If uv is missing on a Nix host, prefix the command with `nix shell nixpkgs#uv -c`.
 
@@ -62,13 +62,19 @@ uv run --no-project --with playwright --with pymupdf python scripts/print_manta.
 
 The command writes a sibling PDF and numbered PNGs in a folder named after the file with a `-proof` suffix. It checks page fit, page count, selectable text and raster dimensions. Fix errors in the HTML and print again.
 
-Inspect every grayscale proof as a whole page. Check crowded labels, faint strokes, broken glyphs, clipped content, accidental wraps and room for a pen. Try finding a specific passage using the page headings. Check the outline and links in the PDF itself. Search for each identifier the reader needs verbatim. Fix any break that prevents a match.
+Inspect every grayscale proof as a whole page. Check crowded labels, faint strokes, broken glyphs, clipped content, accidental wraps and room for a pen. Check that each bookmark opens the right page and each link reaches its target. Search for each identifier the reader needs verbatim. Fix any break that prevents a match.
 
-## Test the reading experience
+## Apply the shared reader tests to the exported PDF
 
-Run the shared [fresh reader tests](../writing-for-understanding/SKILL.md) with Gemini 4 Neon on the chosen proofs. Keep the authoring conversation and source slides out of both tests. Include the judgment questions in the same review when a decision is at stake.
+Use the tests in writing-for-understanding once per document. The instructions below adapt them to the PDF.
 
-Give the full reader the numbered PNGs. Ask for a first reading before asking for a verdict. Adapt this prompt to the reader's task.
+Start with the [blind outline test](../writing-for-understanding/SKILL.md#test-the-outline-before-showing-the-text). For a multipage PDF, give a fresh Gemini 4 Neon reader only the numbered bookmarks printed by the script. Test the labels as the reader sees them in the PDF outline. If the visible headings differ materially, test them separately. Never supply one set to explain the other.
+
+Compare each prediction with the main point of that page. Check where the opening directs the reader, what draws the eye first and which decision or fact the page actually supports. Fix disagreements in the wording, grouping or visual emphasis. Reprint and check the affected views again.
+
+Run the [full and interrupted reads](../writing-for-understanding/SKILL.md#give-every-document-a-fresh-reader) independently. Keep the conversation, slides and other readers' findings out of every check. Include judgment questions in the full read when a decision is at stake.
+
+Give the full reader the numbered PNGs. Get their first reading before naming any case you want them to apply. Adapt this prompt to the reader's task.
 
 > Open one page at a time in order. Before moving on, note where you needed an explanation, guessed a meaning or had to look back. At each change of example or page, what connects it to the previous point? Show where the document gives you that connection. Keep the original question even if a later page answers it. What would you challenge or check next, and why? If you need to look something up, what would you search for?
 
