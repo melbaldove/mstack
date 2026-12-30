@@ -1,5 +1,5 @@
 diff --git a/.claude-plugin/marketplace.json b/.claude-plugin/marketplace.json
-index 34958f5..47914e9 100644
+index 77a4677..18124ca 100644
 --- a/.claude-plugin/marketplace.json
 +++ b/.claude-plugin/marketplace.json
 @@ -4,7 +4,7 @@
@@ -127,7 +127,7 @@ index 0000000..83af64f
 +
 +Invoke the `test-audit` skill and follow it. Resolve Claude tool names, Claude model names, and Claude built-in skills through `melbs-mode/references/codex-tools.md`, including its Per-skill notes.
 diff --git a/plugins/pstack/.muse-plugin/plugin.json b/plugins/pstack/.muse-plugin/plugin.json
-index 436a914..922d2b6 100644
+index 4800075..55de3ef 100644
 --- a/plugins/pstack/.muse-plugin/plugin.json
 +++ b/plugins/pstack/.muse-plugin/plugin.json
 @@ -40,11 +40,21 @@
@@ -444,7 +444,7 @@ index 6b72b2e..2d03a05 100644
 -- A principle name works because the agent already read the rule. Its reply names the decision the rule changed.
 +- A principle name works because the agent already read the rule.
 diff --git a/plugins/pstack/skills/melbs-mode/SKILL.md b/plugins/pstack/skills/melbs-mode/SKILL.md
-index a29a1b5..b6c97a6 100644
+index a29a1b5..3559055 100644
 --- a/plugins/pstack/skills/melbs-mode/SKILL.md
 +++ b/plugins/pstack/skills/melbs-mode/SKILL.md
 @@ -1,6 +1,6 @@
@@ -488,11 +488,20 @@ index a29a1b5..b6c97a6 100644
  - **Fix Root Causes.** Debugging. Trace each symptom back to the first place the system went wrong and fix it there. A guard is a fix only when the state it handles is legitimate.
  - **Sequence Work into Verifiable Units** (**principle-sequence-verifiable-units**). Multi-step work (sweeps, migrations, runs of similar edits) and how you stack commits and PRs. Break work into small units that each end in a check, verify each before the next, and order delivery so the sequence proves itself.
  - **Test Behavior, Not Implementation.** Writing, changing, or keeping a test. Assert what the code's users can observe, so the test fails when that behavior breaks and keeps passing when only the internals change.
-+- **Earn Each Test.** Adding or keeping a test, or committing one an agent wrote. Commit a test only when it protects a behavior nothing else protects and you have seen it fail; a bug fix gets one regression test.
-+- **Review for Real Risk.** Reviewing a diff, or acting on review findings from a person, bot, or subagent. Report and fix only proven failures the change introduces, and stop the review-and-fix loop when a round finds no new real risk.
++- **Earn Each Test.** Relaxing a guard, adding or keeping a test, or committing one an agent wrote. Commit a test only when it protects a behavior nothing else protects and you have seen it fail; a bug fix gets one regression test.
++- **Review for Real Risk.** Reviewing a diff, or acting on review findings from a person, bot, or subagent. Report and fix only proven failures the change introduces, and recheck open findings even when a round finds no new risk.
  - **Explain the Number.** Apply before you measure, and before you trust, report, or act on a number you measured (a speedup, a regression, a throughput, a latency, or an eval result). Find what limits it, and rule out that it measured something other than the work you think.
  
  **Delegation**
+@@ -98,7 +102,7 @@ Role defaults for code, prose, judgment, trivial mechanical edits, and the diver
+ 
+ **Match the model to the job.** Start from the role's line or default, keep its family, and set the level the job needs. The role's `@level`, or the sheet's `default effort` line, sets its starting level, and `session` starts from the session's level. Panel seats keep their listed level. Raise any other role one step, up to xhigh, for the hardest or subtlest work, lower it one step for judgment, and two or more steps for routine work. No role runs above xhigh unless the sheet sets a higher level on the role's line or the `default effort` line. Verification always runs on the `swarm workers` model (default in the **swarm** skill's Models section). If the `Agent` tool rejects a slug, never pass it again. Fall back to the role's line or default, then the calling skill's fallback, then the closest valid slug of the same family, then omit `model`. Say so.
+ 
+-You own every subagent's work. Review the diff and write your own summary. A second opinion is the same prompt on a model from another family.
++You own every subagent's work. Review the diff and write your own summary. For code reviews, use the independent briefs in **principle-review-for-real-risk**. For other second opinions, use the same prompt on a model from another family.
+ 
+ **Fresh subagents by default.** Give a fix round, a follow-up, a retry, or the next queue item to a fresh subagent with the original brief, every later directive, and the prior agent's report and branch. Resume an existing subagent only when the work needs state that lives in it and is costly to move: its checkout, its uncommitted changes, or a process it still runs. **Stop the abandoned agent first, and confirm it stopped.** In the agent listing `completed` means the completion was *notified*, not that the process exited: an agent with live background children reports completed and then resumes. Only an explicit stop ends it, and the stop tool may be deferred, so load it before you need it. The tell that one is still running is a claim about the working tree that `git status` contradicts.
+ 
 @@ -106,7 +110,16 @@ You own every subagent's work. Review the diff and write your own summary. A sec
  
  ## Writing the reply
@@ -668,13 +677,13 @@ index 94c8c33..29bd3ac 100644
 +One adapter is a hypothetical boundary; two real implementations earn a port.
 diff --git a/plugins/pstack/skills/principle-earn-each-test/SKILL.md b/plugins/pstack/skills/principle-earn-each-test/SKILL.md
 new file mode 100644
-index 0000000..4ca4dfc
+index 0000000..8e8f1ca
 --- /dev/null
 +++ b/plugins/pstack/skills/principle-earn-each-test/SKILL.md
-@@ -0,0 +1,36 @@
+@@ -0,0 +1,42 @@
 +---
 +name: principle-earn-each-test
-+description: "Apply before you add or keep a test, and before you commit any test an agent wrote. A test earns its place only when it protects a behavior that nothing else protects and you have seen it fail."
++description: "Apply before weakening or removing a guard, before you add or keep a test, and before you commit any test an agent wrote. A test earns its place only when it protects a behavior that nothing else protects and you have seen it fail."
 +user-invocable: false
 +---
 +
@@ -683,6 +692,12 @@ index 0000000..4ca4dfc
 +A committed test is a cost that every later session pays. Agents read it, run it, and keep it passing, and it makes the code under it harder to change. Agent-written tests rarely repay that cost: most check little, and writing more of them does not help agents fix more bugs. Commit a test only when it buys protection that nothing else gives.
 +
 +This principle decides whether a test should exist. **principle-test-behavior-not-implementation** decides what a test that exists asserts. A repository's own testing rules take precedence over both.
++
++## Before relaxing a guard
++
++Identify what the old check protected and which new inputs may now reach the write or side effect. Trace how the caller selects the target. Test both a legitimate newly allowed action and the closest plausible case that must still be refused. Assert what happened to the original target and what the caller does next, including retries. Keep the protection in a regression test. Reuse an existing test if it fails when you remove the protection.
++
++Match test data to the actual query and schema. Use the production result type where possible. Distinguish a missing field from an explicit null. If the outcome depends on database filtering, constraints, null semantics or concurrency, reproduce it on an isolated real database with synthetic data. Keep the smallest test that catches the failure. Report any part you could only simulate.
 +
 +## The gate
 +
@@ -699,7 +714,7 @@ index 0000000..4ca4dfc
 +
 +- A bug fix gets one regression test, at the boundary where the bug was visible. Do not add one for each layer the bug crossed, each tie-break, or each edge case you thought of along the way.
 +- A new feature gets a test for each contract that a caller depends on, not for each branch.
-+- No test is a valid answer. When the only practical test would mostly exercise mocks or need broad new harness setup, verify on the real artifact instead and say so.
++- Outside guard changes, no test is a valid answer. When the only practical test would mostly exercise mocks or need broad new harness setup, verify on the real artifact instead and say so.
 +
 +## Probes are not tests
 +
@@ -752,19 +767,25 @@ index bee80c6..92f623b 100644
  
 diff --git a/plugins/pstack/skills/principle-review-for-real-risk/SKILL.md b/plugins/pstack/skills/principle-review-for-real-risk/SKILL.md
 new file mode 100644
-index 0000000..f9e81c2
+index 0000000..4c20381
 --- /dev/null
 +++ b/plugins/pstack/skills/principle-review-for-real-risk/SKILL.md
-@@ -0,0 +1,43 @@
+@@ -0,0 +1,49 @@
 +---
 +name: principle-review-for-real-risk
-+description: "Apply when you review a diff, and when you act on review findings from a person, a bot, or a subagent. Report and fix only what the change breaks, with proof, and stop the review-and-fix loop when it stops finding real risk."
++description: "Apply when you review a diff, and when you act on review findings from a person, a bot, or a subagent. Report and fix only what the change breaks, with proof, and stop looking for new risks when a round finds none."
 +user-invocable: false
 +---
 +
 +# Review for Real Risk
 +
 +A review is worth what its findings would cost if they shipped. Each finding that is not a real risk costs the author a fix, a test, and another round of review, and that work hides the findings that matter. A reviewer that reports everything it can think of trains its readers to ignore it.
++
++## Independent review
++
++For two reviewers, give one the implementation context and the known risks. Give the other the original request and the diff for this round, with access to the code and tests. Use the full change against the base initially and only the fix diff on later rounds. Have that reviewer record an independent assessment before reading the implementation rationale, prior findings or other verdicts. In the initial brief, give a path to the review record and say to open it only after recording that assessment. Both reviewers must then recheck them. If only one reviewer is available, use the same two passes.
++
++Trace a changed guard back to how its inputs were chosen and forward through the side effect and acknowledgment. Compare what the base protects with what the change still protects. Try a plausible wrong target, missing or stale state, or partial failure that could invalidate the choice. Check that the regression test fails without the protection and that fixtures match the real query result. Use **principle-earn-each-test** for database verification.
 +
 +## What earns a finding
 +
@@ -781,11 +802,11 @@ index 0000000..f9e81c2
 +
 +Trace each finding end to end, or run it: a failing test, a repro script, or command output that shows the wrong behavior. Do not report a finding that depends on code you can read but did not. When you cannot prove a finding and it would be severe, mark it unproven and say what evidence would settle it. Keep it open until then.
 +
-+Rank the findings by what they would cost in production and lead with the worst. State each one's severity honestly. A long list usually means the bar slipped. No findings is a valid result.
++Rank the findings by what they would cost in production and lead with the worst. State each one's severity honestly. Use P0 for an outage, permanent data loss or a security breach, P1 for a broken core path in normal use, P2 for an edge case with real impact and P3 for minor harm or a rare failure in degraded operation. No findings is a valid result.
 +
 +## Carry findings across rounds
 +
-+The lead keeps one durable review record per PR or branch outside the tracked tree. Use the shared Git directory under `reviews/` or an existing private task record. Read it before each round and after a handoff or context reset. Update it after each review and fix. Give the next reviewer every open item and the evidence so far.
++The lead keeps one durable review record per PR or branch outside the tracked tree. Use `$(git rev-parse --git-common-dir)/reviews/` or an existing private task record. Read it before each round and after a handoff or context reset. Update it after each review and fix. Give each reviewer every open item and its evidence for the recheck.
 +
 +- Record the source, trigger, wrong outcome, priority, evidence and status of every finding. Split any exception to a fix into a separate unresolved item. If cleanup handles a timeout, for example, check what happens when the worker exits before cleanup runs.
 +- Judge impact independently of the original rating. Credible permanent data loss is P0 even when rare. Keep uncertainty about the evidence separate from severity.
